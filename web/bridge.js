@@ -183,8 +183,8 @@
         var tob = (d.getElementById('tobInput') && d.getElementById('tobInput').value) || '';
         var tz = parseFloat((d.getElementById('tzInput') && d.getElementById('tzInput').value) || '5.5');
         var place = (d.getElementById('placeInput') && d.getElementById('placeInput').value) || '';
-        var lat = typeof w.selectedLat === 'number' ? w.selectedLat : parseFloat(d.getElementById('latInput') && d.getElementById('latInput').value);
-        var lon = typeof w.selectedLon === 'number' ? w.selectedLon : parseFloat(d.getElementById('lonInput') && d.getElementById('lonInput').value);
+        var lat = typeof selectedLat === 'number' ? selectedLat : (typeof w.selectedLat === 'number' ? w.selectedLat : parseFloat(d.getElementById('latInput') && d.getElementById('latInput').value)); // selectedLat is a top-level let in 18-ui-location-profiles.js (not a window property)
+        var lon = typeof selectedLon === 'number' ? selectedLon : (typeof w.selectedLon === 'number' ? w.selectedLon : parseFloat(d.getElementById('lonInput') && d.getElementById('lonInput').value));
         if (!dob || !tob || !Number.isFinite(lat) || !Number.isFinite(lon)) {
           var err = d.getElementById('errorBanner');
           if (err) { err.textContent = 'Please enter birth date, birth time, and choose a place.'; err.classList.add('show'); }
