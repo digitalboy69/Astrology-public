@@ -4,7 +4,7 @@
   var params = new URLSearchParams(w.location.search || '');
   var override = params.get('api') || w.localStorage.getItem('vax_api_base') || '';
   // Replace DEFAULT_API with your Render URL after deploying repo 1 (e.g. https://astro-api-backend.onrender.com)
-  var DEFAULT_API = 'https://projects-and-apps-dd4o.vercel.app';
+  var DEFAULT_API = 'https://astrology-backend-api.onrender.com';
   w.VAX_CONFIG = {
     API_BASE: (override || DEFAULT_API).replace(/\/+$/, ''),
     CACHE_DB: 'a69-screens-v1',
