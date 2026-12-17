@@ -42,12 +42,22 @@
         });
       }
       el.innerHTML = p.html || '';
-      // Sync live select/input values from attributes
       el.querySelectorAll('select').forEach(function (sel) {
         var opt = sel.querySelector('option[selected]');
         if (opt) sel.value = opt.value;
       });
     });
+  }
+
+  function showChrome() {
+    var intake = d.getElementById('intakeSection');
+    var results = d.getElementById('results');
+    var tabbar = d.getElementById('appTabbar');
+    if (intake) intake.style.display = 'none';
+    if (results) results.classList.add('show');
+    if (tabbar) tabbar.classList.add('show');
+    d.body.classList.add('app-mode');
+    if (typeof w.switchAppTab === 'function') w.switchAppTab('panel-home');
   }
 
   function cacheKeyFor(profile, ayanamsa, evs) {
@@ -111,10 +121,7 @@
     if (overlay) overlay.classList.add('show');
     try {
       await callScreen([], !!forceFresh);
-      var intake = d.getElementById('intakeSection');
-      var results = d.getElementById('results');
-      if (intake) intake.style.display = 'none';
-      if (results) results.classList.add('show');
+      showChrome();
     } finally {
       if (overlay) overlay.classList.remove('show');
     }
@@ -134,7 +141,6 @@
     }
   }
 
-  // Intercept tab switches to lazy-load deferred/on-open panels from the server
   function patchTabSwitcher() {
     if (typeof w.switchAppTab !== 'function' || w.switchAppTab.__vaxWrapped) return;
     var orig = w.switchAppTab;
@@ -150,12 +156,60 @@
   }
 
   function wireDelegation() {
+    if (!d.body.dataset.vaxNavWired) {
+      d.body.dataset.vaxNavWired = '1';
+      d.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target : null;
+        if (!el) return;
+
+        var tab = el.closest('.app-tab[data-panel]');
+        if (tab && typeof w.switchAppTab === 'function') {
+          e.preventDefault();
+          w.switchAppTab(tab.dataset.panel);
+          return;
+        }
+
+        var go = el.closest('[data-go]');
+        if (go && typeof w.switchAppTab === 'function') {
+          e.preventDefault();
+          w.switchAppTab(go.dataset.go);
+          return;
+        }
+
+        var th = el.closest('[data-th="go"]');
+        if (th && typeof w.switchAppTab === 'function') {
+          e.preventDefault();
+          w.switchAppTab(th.dataset.id || th.dataset.panel);
+          return;
+        }
+
+        if (el.closest('#panelBack, #hdrBack') && typeof w.switchAppTab === 'function') {
+          e.preventDefault();
+          w.switchAppTab('panel-home');
+          return;
+        }
+
+        var seg = el.closest('#panel-home [data-seg]');
+        if (seg) {
+          var k = seg.dataset.seg;
+          var home = d.getElementById('panel-home');
+          if (home) {
+            home.querySelectorAll('[data-seg]').forEach(function (x) { x.classList.toggle('active', x === seg); });
+            home.querySelectorAll('[data-grp]').forEach(function (g) { g.style.display = (k === 'all' || g.dataset.grp === k) ? '' : 'none'; });
+          }
+          return;
+        }
+      }, true);
+    }
+
     var results = d.getElementById('results');
     if (results && !results.dataset.vaxDelegated) {
       results.dataset.vaxDelegated = '1';
       results.addEventListener('click', function (e) {
         var target = e.target && e.target.closest ? e.target.closest('[data-rl="1"]') : null;
-        if (!target || target.tagName === 'SELECT' || (target.tagName === 'INPUT' && target.type !== 'checkbox' && target.type !== 'radio')) return;
+        if (!target) return;
+        if (target.closest('[data-go], [data-th], .app-tab, #panelBack, #hdrBack, [data-seg]')) return;
+        if (target.tagName === 'SELECT' || (target.tagName === 'INPUT' && target.type !== 'checkbox' && target.type !== 'radio')) return;
         var addr = addressOf(target);
         if (!addr) return;
         e.preventDefault();
@@ -183,8 +237,8 @@
         var tob = (d.getElementById('tobInput') && d.getElementById('tobInput').value) || '';
         var tz = parseFloat((d.getElementById('tzInput') && d.getElementById('tzInput').value) || '5.5');
         var place = (d.getElementById('placeInput') && d.getElementById('placeInput').value) || '';
-        var lat = typeof selectedLat === 'number' ? selectedLat : (typeof w.selectedLat === 'number' ? w.selectedLat : parseFloat(d.getElementById('latInput') && d.getElementById('latInput').value)); // selectedLat is a top-level let in 18-ui-location-profiles.js (not a window property)
-        var lon = typeof selectedLon === 'number' ? selectedLon : (typeof w.selectedLon === 'number' ? w.selectedLon : parseFloat(d.getElementById('lonInput') && d.getElementById('lonInput').value));
+        var lat = typeof w.selectedLat === 'number' ? w.selectedLat : parseFloat(d.getElementById('latInput') && d.getElementById('latInput').value);
+        var lon = typeof w.selectedLon === 'number' ? w.selectedLon : parseFloat(d.getElementById('lonInput') && d.getElementById('lonInput').value);
         if (!dob || !tob || !Number.isFinite(lat) || !Number.isFinite(lon)) {
           var err = d.getElementById('errorBanner');
           if (err) { err.textContent = 'Please enter birth date, birth time, and choose a place.'; err.classList.add('show'); }
