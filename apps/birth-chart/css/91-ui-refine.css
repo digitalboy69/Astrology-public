@@ -1,0 +1,52 @@
+/* ==========================================================================
+   91 UI REFINE (loaded last). Fixes the "template look" across every panel from one place:
+   readable text, calm accents, one icon style, comfortable tap targets, smooth touch. CSS only.
+   Plan: docs/UI_REFINE_PLAN.md
+   ========================================================================== */
+:root{
+  --text-subtle:#8F8A7F;            /* was #6B675D (3.0:1). Now 4.9:1 on the card colour */
+  --r-s:10px; --r-m:14px; --r-l:20px;
+}
+
+/* One icon style: symbols follow the text colour instead of turning into colour emoji */
+html{font-variant-emoji:text;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{text-rendering:optimizeLegibility}
+
+/* Smooth touch: no tap flash, no double-tap delay */
+button,[role="button"],a,summary,label,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* Calmer text rhythm: balanced headings, no one-word last lines */
+h1,h2,h3,.hm-h,.th-title{text-wrap:balance}
+p,li,.hm-pl small,.ov-note{text-wrap:pretty}
+.mono,[class*="kdeg"],td,th{font-variant-numeric:tabular-nums}
+
+/* Type floor: content labels never below 12px (tab-bar labels stay compact) */
+.hm-bs small,.hm-pl small,.hm-pl em,.hm-h,.hm-dt,.hm-svg-cap,.hm-more,
+.ov-pname small,.ov-psign small,.ov-phouse small,.ov-big small,.ov-big span,.ov-big em,.ov-kdeg,.ov-plist-h,
+.exb-mini,.exb-rt small,.exb-r em,.exb-tot small,
+.th-sub,.mt-seg button,
+.tsky-l,.tsky-lv,.tsky-in,.tsky-when,.rs-cs,.rs-step-l,.rs-eyebrow,.hms-unit-label,.mt-ch,.mt-ch small,.th-q4,.th-q4 small,.aw-rc-meta,.aw-hero small,.aw-foot{font-size:12px}
+.hms-unit-label{color:var(--gold)}
+/* Capital micro labels: a little less shouting */
+.ov-plist-h,.hm-bs small,[class*="-lbl"],[class*="-eyebrow"]{letter-spacing:.08em}
+
+/* Comfortable tap targets (40px) without changing how things look */
+.exb-mini,.ov-toggle,.hm-dt,.hm-3d,.hm-cs,.hm-more,.brand,.mt-seg button,.hms-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.exb-mini,.ov-toggle,.hm-cs{min-width:40px}
+.th-chips button{min-height:40px}
+
+/* Readable text on coloured pills (white on blue or pink was 3.2:1) */
+.mt-seg button.on{color:#0B0D14}
+.mt-ch{color:#8FA9E8}
+
+/* Accent bars: keep the colour meaning, lose the heavy "AI card" stripe */
+.home-sec .home-card,.hm-c,.ov-kcard,.dx-ctx,.dr-live,.dr-sh,.dtf-sum,.le-ev,.le-vrow,.dl-row,.dl-li,
+.pen-hero,.pen-card.asp,.pen-dig,.chg-r,.dsh-c,.tdy-hero,.tdy-s,.prn-hero,.prn-i,.kp-p,.at-hora,
+.shadbala-caveat,.transit-note,.vx-note,.vxa-tip,.avx-check,.df-res,.mt-d,#panel-lagnas .lagna-summary-card{border-left-width:2px!important}
+
+/* One corner scale on shared containers */
+.exb-sec,.aw-vc,.aw-rc,.home-card,.hm-c,.ov-kcard{border-radius:var(--r-m)}
+.exb-mini{border-radius:999px}
+
+/* Motion respect */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

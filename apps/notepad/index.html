@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html data-app="np" lang="en">
+<head><link rel="icon" type="image/x-icon" href="../../shared/brand/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="../../shared/brand/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="../../shared/brand/favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="../../shared/brand/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Jyotish Notebook</title>
+<link rel="stylesheet" href="css/01-notepad.css">
+<link rel="stylesheet" href="css/02-buttons-luxe.css">
+<link rel="stylesheet" href="../../shared/meta.css">
+<script src="../../shared/icons.js"></script>
+<link rel="stylesheet" href="../../shared/liquid-glass.css">
+<script src="../../shared/liquid-glass.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="brand"><div class="lg">📝</div><div><b>Jyotish Notebook</b><small>your private desk</small></div></div>
+    <div class="sst" id="sst"></div>
+    <button class="find" id="bFind" type="button"><span>🔎</span><em>Search or jump to…</em><kbd>Ctrl K</kbd></button>
+    <button class="newbtn" id="bNew" type="button">＋ New note</button>
+    <nav class="navs" id="nav"></nav>
+    <div class="sfoot">
+      <button class="ib fb" id="bCmd" title="Command palette (Ctrl+K)"><span>⌘</span><small>Commands</small></button>
+      <button class="ib fb" id="bTpl" title="Templates"><span>🗂️</span><small>Templates</small></button>
+      <button class="ib fb" id="bSet" title="Settings, backup &amp; lock"><span>⚙️</span><small>Settings</small></button>
+      <button class="ib fb" id="bLock" title="Lock notebook"><span>🔒</span><small>Lock</small></button>
+    </div>
+  </aside>
+  <section class="lst" id="lst">
+    <div class="lh">
+      <div style="display:flex;align-items:center;gap:8px"><button class="ib lmenu" id="bMenu2" aria-label="Menu">☰</button><h2 id="lTitle">All notes</h2></div>
+      <div class="srch"><i>🔎</i><input id="q" placeholder="Search notes, clients, tags…" autocomplete="off"><kbd>/</kbd></div>
+      <div class="lc" id="lChips"></div>
+    </div>
+    <div class="items" id="items"></div>
+  </section>
+  <main class="main" id="main">
+    <div class="top"><button class="ib" id="bMenu" aria-label="Menu">☰</button><button class="ib" id="bBack" aria-label="Back to list">←</button><b style="flex:1;font-family:var(--serif)">Jyotish Notebook</b><button class="ib" id="bNew2" aria-label="New note">＋</button></div>
+    <div id="mainBody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+  </main>
+</div>
+
+<div class="pal" id="pal"></div>
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="ov" id="ovc"><div class="cmd" id="cmd"><input id="cin" placeholder="Type a command or search a note…" autocomplete="off"><div class="res" id="cres"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="lock" id="lock"><div class="bx"><div class="em">🔒</div><h2>Notebook locked</h2><p>Enter your PIN</p><input id="lpin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><p id="lerr" style="color:var(--bad);margin-top:10px"></p></div></div>
+
+<script src="js/01-notepad.js"></script>
+<script src="../../shared/copy-toggle.js"></script><script src="../../shared/quick-menu.js"></script>
+</body>
+</html>

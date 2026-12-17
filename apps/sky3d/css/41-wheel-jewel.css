@@ -1,0 +1,10 @@
+/* Wheel jewel (js/73): the 3D gold sign symbols replace the round flat symbol badge in the sign chips; the sign name stays. */
+body.vj-on .sign-label .sign-glyph{display:none}
+body.vj-on .sign-label{padding:0;background:transparent;border:0;box-shadow:none}
+body.vj-on .sign-label .sign-name-text{font-weight:700;letter-spacing:.14em;color:#f6e3ae;text-shadow:0 0 8px color-mix(in srgb,var(--ec,#f4c45c) 70%,transparent),0 1px 2px rgba(0,0,0,.9)}
+
+/* Nakshatra card (tap a nakshatra): compact, planets side by side, never wider than the screen */
+.planet-label.nk-card{flex-direction:column;align-items:flex-start;gap:0;max-width:min(92vw,330px);white-space:normal;padding:7px 11px 8px}
+.nk-card .nk-head{font-size:13px;font-weight:700;letter-spacing:.04em;white-space:nowrap}.nk-card .nk-head span{font-size:10px;opacity:.8}
+.nk-card .nk-occ{display:flex;flex-direction:column;gap:5px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14)}
+.nk-card .nk-o{font-size:11px;line-height:1.35;font-family:var(--font-ui);white-space:nowrap}.nk-card .nk-o b{font-size:11px}.nk-card .nk-d{font-family:var(--font-mono);font-size:10px;opacity:.95;color:#fff}.nk-card .nk-t{font-family:var(--font-mono);font-size:10px;color:var(--cyan)}

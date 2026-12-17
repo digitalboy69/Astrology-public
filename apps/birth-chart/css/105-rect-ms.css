@@ -1,0 +1,4 @@
+/* Rectify time dial: fourth stepper (milliseconds) fits the row on phones. */
+#rectHmsRow .hms-unit-ms .hms-value{min-width:0}
+#rectHmsRow{justify-content:center}
+@media (max-width:400px){#rectHmsRow .hms-sep{padding-left:0;padding-right:0}#rectHmsRow .hms-unit-label{letter-spacing:.08em}}

@@ -1,0 +1,55 @@
+/* ---- 3D HUD: Ascendant + Aspect Explorer popup ---- */
+.hud-asc, .hud-moon { display: block; width: fit-content; }
+.hud-asc { font-family: var(--font-mono); font-size: 14px; color: var(--gold, #d4a24a); margin-top: 10px; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(212,162,74,0.35); background: rgba(212,162,74,0.1); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(212,162,74,0.25); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-moon { margin-top: 6px; }
+.hud-asc { pointer-events: auto; cursor: pointer; }
+.hud-asc .asc-pin { opacity: .85; font-size: .9em; }
+.asp-pop { max-width: 440px; }
+.asp-pop-body { padding: 22px 18px 20px; }
+.asp-pop-body .panel-heading { margin-top: 0; padding-right: 44px; }
+@media (max-width: 720px) {
+  .hud-asc { font-size: 11px; margin-top: 6px; padding: 3px 8px; }
+  .hud-asc .asc-nak { display: none; }
+  .hud-moon { margin-top: 5px; }
+}
+@media (max-height: 500px) and (max-width: 1024px) { .hud-asc { display: none; } }
+/* ---- Rising-sign long-press chip + timeline popup / tab ---- */
+.hud-asc{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; position:relative; overflow:hidden; transition:transform .15s; }
+.hud-asc::after{ content:""; position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,rgba(244,196,92,0),rgba(244,196,92,.4)); pointer-events:none; }
+.hud-asc.pressing{ transform:scale(.96); }
+.hud-asc.pressing::after{ width:100%; transition:width .55s linear; }
+.rs-pop{ max-width:460px; padding:24px 20px 18px; border:1px solid rgba(244,196,92,.3);
+  background:radial-gradient(120% 70% at 50% 0%,rgba(244,196,92,.16),transparent 62%),var(--panel); }
+.rs-hero{ text-align:center; padding:2px 0 6px; }
+.rs-eyebrow{ font:600 11px var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--text-faint); }
+.rs-sym{ font-size:48px; line-height:1.15; color:var(--gold); text-shadow:0 0 26px rgba(244,196,92,.55); }
+.rs-name{ font:600 24px var(--font-display); color:var(--text); }
+.rs-place{ font-size:12px; color:var(--text-dim); margin-top:2px; }
+.rs-times{ display:flex; align-items:stretch; gap:8px; margin:14px 0 12px; }
+.rs-t{ flex:1; text-align:center; padding:10px 6px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid var(--glass-border); }
+.rs-t small{ display:block; font:600 10px var(--font-mono); letter-spacing:.14em; color:var(--text-faint); text-transform:uppercase; }
+.rs-t b{ display:block; font:600 22px var(--font-mono); color:var(--text); margin:2px 0; }
+.rs-t i{ font-style:normal; font-size:11px; color:var(--text-dim); }
+.rs-arrow{ align-self:center; color:var(--gold); font-size:18px; }
+.rs-bar{ position:relative; height:10px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; }
+.rs-bar>span{ position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:linear-gradient(90deg,#9c7226,var(--gold)); box-shadow:0 0 14px rgba(244,196,92,.55); }
+.rs-pct{ display:flex; justify-content:space-between; align-items:baseline; font:12px var(--font-mono); color:var(--text-dim); margin-top:7px; gap:8px; }
+.rs-pct b{ color:var(--gold); font-size:16px; }
+.rs-h{ font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--text-faint); margin:18px 2px 8px; }
+.rs-list{ display:flex; flex-direction:column; gap:6px; }
+.rs-row{ display:grid; grid-template-columns:32px 1fr auto; gap:10px; align-items:center; padding:9px 12px 11px; border-radius:14px; background:rgba(255,255,255,.035); border:1px solid transparent; position:relative; overflow:hidden; }
+.rs-row.now{ border-color:rgba(244,196,92,.55); background:rgba(244,196,92,.09); }
+.rs-row .sy{ font-size:22px; color:var(--gold); text-align:center; }
+.rs-row .nm{ font:600 14px var(--font-ui); color:var(--text); }
+.rs-row .nm em{ font:700 9px var(--font-mono); font-style:normal; letter-spacing:.12em; color:#1a1305; background:var(--gold); border-radius:6px; padding:2px 6px; margin-left:6px; vertical-align:middle; }
+.rs-row .tm{ font:12px var(--font-mono); color:var(--text-dim); margin-top:2px; }
+.rs-row .du{ font:600 13px var(--font-mono); color:var(--gold); text-align:right; white-space:nowrap; }
+.rs-row .db{ position:absolute; left:0; bottom:0; height:2px; background:rgba(244,196,92,.6); border-radius:2px; }
+.rs-note{ font-size:11.5px; color:var(--text-faint); line-height:1.55; margin-top:12px; }
+.rs-btn{ display:block; width:100%; margin-top:12px; padding:10px; border-radius:12px; cursor:pointer; background:rgba(244,196,92,.12); border:1px solid rgba(244,196,92,.4); color:var(--gold); font:600 13px var(--font-ui); }
+.rs-btn:active{ transform:scale(.98); }
+
+/* Navamsha in the rising view */
+.rs-nav{margin:6px 0 2px;font-size:13px;color:#c9d3e8}.rs-nav b{color:#d4a24a}
+.rs-row.rs-tap{cursor:pointer}.rs-row.rs-tap:hover{background:rgba(255,255,255,.05)}.rs-go{margin-left:6px;color:#d4a24a;font-weight:700}
+.rs-back{margin:0 0 8px}

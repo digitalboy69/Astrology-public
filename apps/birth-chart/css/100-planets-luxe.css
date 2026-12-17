@@ -1,0 +1,35 @@
+/* My Chart > planet list under the chart: glass cards with orb, sign, house and dignity pills, degree bar. Only opacity/transform animate. */
+.ov-plist{background:transparent;border:0;padding:0;gap:9px}
+.ov-plist-h{display:none}
+.ov-plist .ov-prow{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) auto;grid-template-areas:"dot name house" "dot sign house" "bar bar bar";column-gap:12px;row-gap:1px;align-items:center;padding:11px 12px 12px 14px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 13%,#141a2c),#0f1424 70%);border:1px solid color-mix(in srgb,var(--pc) 24%,rgba(255,255,255,.06));box-shadow:0 8px 22px -14px #000,inset 0 1px 0 rgba(255,255,255,.07);
+  animation:plIn .5s cubic-bezier(.2,.8,.3,1) both;transition:transform .15s,border-color .2s}
+.ov-plist .ov-prow::before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:3px;border-radius:0 3px 3px 0;background:var(--pc);box-shadow:0 0 12px var(--pc)}
+.ov-plist .ov-prow:active{transform:scale(.985)}
+.ov-plist .ov-prow:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 18%,#141a2c),#0f1424 70%)}
+.ov-plist .ov-prow:nth-child(2){animation-delay:.04s}.ov-plist .ov-prow:nth-child(3){animation-delay:.08s}.ov-plist .ov-prow:nth-child(4){animation-delay:.12s}.ov-plist .ov-prow:nth-child(5){animation-delay:.16s}.ov-plist .ov-prow:nth-child(6){animation-delay:.2s}.ov-plist .ov-prow:nth-child(7){animation-delay:.24s}.ov-plist .ov-prow:nth-child(8){animation-delay:.28s}.ov-plist .ov-prow:nth-child(n+9){animation-delay:.32s}
+@keyframes plIn{from{opacity:0;transform:translateY(10px)}}
+.ov-plist .ov-pdot{grid-area:dot;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#0b0e1a;
+  background-image:radial-gradient(circle at 34% 26%,rgba(255,255,255,.65),transparent 46%),radial-gradient(circle at 50% 118%,rgba(0,0,0,.5),transparent 62%);box-shadow:0 0 0 2px color-mix(in srgb,var(--pc) 45%,transparent),0 0 18px color-mix(in srgb,var(--pc) 55%,transparent),inset 0 -3px 6px rgba(0,0,0,.25)}
+.ov-plist .ov-pname{grid-area:name;min-width:0}
+.ov-plist .ov-pname b{font-size:15px;font-weight:700;color:#f2f4fb;letter-spacing:.01em}
+.ov-plist .ov-pname em{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;background:rgba(255,138,138,.16);color:#FF8A8A;font-size:10px;line-height:15px;vertical-align:1px}
+.ov-plist .ov-pname small{display:block;margin-top:1px;font:500 10.5px var(--font-sans,system-ui);letter-spacing:.03em;color:color-mix(in srgb,var(--pc) 70%,#aeb7cf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-plist .ov-psign{grid-area:sign;display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:600;color:#dfe5f4;white-space:nowrap}
+.ov-plist .ov-psign small{display:inline;margin:0;font:500 11px var(--font-mono,monospace);color:#8f9ab5}
+.ov-plist .ov-phouse{grid-area:house;display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:96px}
+.ov-plist .ov-phouse b{min-width:40px;text-align:center;padding:4px 10px;border-radius:999px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.04em;color:#e7ebf7;background:rgba(140,147,168,.18);border:1px solid rgba(140,147,168,.35)}
+.ov-plist .ov-phouse[data-k=kendra] b{color:#1a1405;background:linear-gradient(135deg,#F9D976,#D4AF37);border-color:#F9D976;box-shadow:0 0 12px rgba(212,175,55,.45)}
+.ov-plist .ov-phouse[data-k=trikona] b{color:#5EC4B7;background:rgba(94,196,183,.14);border-color:rgba(94,196,183,.6)}
+.ov-plist .ov-phouse[data-k=dusthana] b{color:#ff8f8f;background:rgba(226,85,85,.14);border-color:rgba(226,85,85,.55)}
+.ov-plist .ov-phouse small{margin:0;padding:2px 7px;border-radius:999px;font:700 9.5px/1.3 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:#aab3cb;background:rgba(255,255,255,.06)}
+.ov-plist .ov-phouse small[data-dig=exalted]{color:#1a1405;background:#F9D976}
+.ov-plist .ov-phouse small[data-dig=own],.ov-plist .ov-phouse small[data-dig=moolatrikona]{color:#5EC4B7;background:rgba(94,196,183,.16)}
+.ov-plist .ov-phouse small[data-dig=friendly]{color:#7FC8A9;background:rgba(127,200,169,.14)}
+.ov-plist .ov-phouse small[data-dig=enemy]{color:#E59A6B;background:rgba(194,107,69,.18)}
+.ov-plist .ov-phouse small[data-dig=debilitated]{color:#ff8f8f;background:rgba(226,85,85,.2)}
+.ov-plist .ov-pbar{grid-area:bar;display:block;position:relative;height:3px;margin:10px 0 0;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+.ov-plist .ov-pbar::after{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--s));border-radius:3px;background:linear-gradient(90deg,transparent,var(--pc));box-shadow:0 0 8px var(--pc);animation:plGrow .9s .25s cubic-bezier(.2,.8,.3,1) both}
+@keyframes plGrow{from{transform:scaleX(0)}}
+@media (max-width:380px){.ov-plist .ov-prow{grid-template-columns:42px minmax(0,1fr) auto;column-gap:10px;padding:10px 10px 11px 12px}.ov-plist .ov-pdot{width:40px;height:40px;font-size:18px}.ov-plist .ov-phouse{max-width:84px}}
+@media (prefers-reduced-motion:reduce){.ov-plist .ov-prow,.ov-plist .ov-pbar::after{animation:none}}

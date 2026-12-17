@@ -1,0 +1,35 @@
+/* Quick note popup luxe layer (after shell.css): gradient-framed solid card, pen tile header, paper-like textarea, gold save button, smooth open AND close, hold-progress on the Notepad menu row. Only opacity/transform animate. */
+html body #qnote{display:flex!important;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-16px) scale(.93);transform-origin:50% 0;
+  width:min(372px,calc(100vw - 16px));border-radius:22px;border:1.5px solid transparent;
+  background:linear-gradient(180deg,#151932,#0b0e1c 70%) padding-box,conic-gradient(from 200deg,#F9D976,#5EC4B7,#7B6EF6,#F9D976) border-box;background-color:#0d1020;
+  box-shadow:0 26px 60px rgba(0,0,0,.7),0 0 40px rgba(212,175,55,.14);
+  transition:opacity .22s ease,transform .3s cubic-bezier(.4,0,.6,1),visibility 0s .3s}
+html body #qnote.on{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .26s ease,transform .42s cubic-bezier(.2,.9,.3,1.18),visibility 0s}
+html body #qnote .qn-h{gap:10px;padding:10px 10px 10px 12px;border-bottom:1px solid rgba(249,217,118,.14);background:linear-gradient(180deg,rgba(212,175,55,.1),transparent)}
+html body #qnote .qn-h::before{content:"\270E";flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:16px;color:#1a1405;background:radial-gradient(circle at 34% 26%,#fff3c4,#F9D976 45%,#c9a02f 90%);box-shadow:0 0 14px rgba(212,175,55,.5)}
+html body #qnote .qn-h b{font-size:14.5px;letter-spacing:.05em;background:linear-gradient(90deg,#c9a02f,#fff3c4,#F9D976);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body #qnote .qn-chart{flex:none;max-width:42%;padding:3px 9px;border-radius:999px;background:rgba(94,196,183,.12);border:1px solid rgba(94,196,183,.35);color:#9fe9df;font-size:11px}
+html body #qnote .qn-chart:empty{display:none}
+html body #qnote .qn-h::after{content:"";flex:1}
+html body #qnote .qn-x{order:5;flex:none;width:36px;height:36px;border-radius:50%;background:#1a1f38;border:1px solid rgba(255,255,255,.14);color:#e8edf7;transition:transform .2s,background-color .2s}
+html body #qnote .qn-x:hover{background:#262d52;transform:rotate(90deg)}
+html body #qnote #qnT{margin:12px;width:calc(100% - 24px);min-height:132px;padding:12px 13px;border-radius:15px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#10142a,#0c1022);color:#eef1fa;box-shadow:inset 0 2px 10px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .3s}
+html body #qnote #qnT::placeholder{color:#7f8aa6}
+html body #qnote #qnT:focus{border-color:rgba(249,217,118,.7);box-shadow:inset 0 2px 10px rgba(0,0,0,.35),0 0 0 4px rgba(212,175,55,.14)}
+html body #qnote .qn-f{gap:8px;padding:0 12px 12px;flex-wrap:wrap}
+html body #qnote .qn-st{flex:1 0 100%;order:-1;min-height:0}
+html body #qnote .qn-st:not(:empty){padding:5px 10px;border-radius:999px;background:rgba(126,227,181,.12);border:1px solid rgba(126,227,181,.35);animation:qnPop .35s cubic-bezier(.2,.9,.3,1.4)}
+html body #qnote .qn-st.bad:not(:empty){background:rgba(255,155,155,.12);border-color:rgba(255,155,155,.4)}
+html body #qnote .qn-b{flex:1 1 0;min-height:44px;border-radius:14px;background:#171b31;border:1px solid rgba(255,255,255,.14);color:#dfe5f4;transition:transform .15s,background-color .2s,box-shadow .2s}
+html body #qnote .qn-b:hover{background:#1f2543}
+html body #qnote .qn-b:active{transform:scale(.97)}
+html body #qnote .qn-b.pri{flex:1.4 1 0;background:linear-gradient(135deg,#F9D976,#D4AF37);border-color:#F9D976;color:#1a1405;font-weight:800;box-shadow:0 10px 22px -10px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+html body #qnote .qn-b.pri:hover{background:linear-gradient(135deg,#fde58f,#e2b93f)}
+@keyframes qnPop{from{opacity:0;transform:translateY(4px) scale(.92)}}
+/* hold-to-open feedback on the Notepad row: a gold sweep fills while you hold, then it flashes when the note opens */
+html body .sw-item[data-act=N]{overflow:hidden}
+html body .sw-item[data-act=N]::before{content:"";position:absolute;inset:0;border-radius:inherit;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,rgba(94,196,183,.18),rgba(249,217,118,.35));pointer-events:none;opacity:0}
+html body .sw-item[data-act=N].holding::before{opacity:1;transform:scaleX(1);transition:transform .5s linear}
+html body .sw-item[data-act=N].fired::before{opacity:0;transition:opacity .3s;transform:scaleX(1)}
+html body .sw-item[data-act=N].holding .e{transform:scale(1.12);transition:transform .5s}
+@media (prefers-reduced-motion:reduce){html body #qnote,html body #qnote.on{transition:opacity .01s;transform:none}html body .sw-item[data-act=N].holding::before{transition:none}}

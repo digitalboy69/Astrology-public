@@ -1,0 +1,48 @@
+/* App switcher menu luxe layer (after shared/liquid-glass.css): solid gradient-framed card, icon tiles, gold active row with check, section label, staggered entrance. Only opacity/transform animate. */
+html body .sw-menu{min-width:232px;padding:8px 8px 9px;border-radius:22px;border:1.5px solid transparent;
+  background:linear-gradient(180deg,#151932,#0b0e1c 70%) padding-box,conic-gradient(from 200deg,#F9D976,#5EC4B7,#7B6EF6,#F9D976) border-box;background-color:#0d1020;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 22px 50px rgba(0,0,0,.65),0 0 36px rgba(212,175,55,.12)}
+html body .sw-menu::before{content:"SWITCH VIEW";display:block;padding:7px 10px 8px;font:700 9.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.24em;color:#8e99b6}
+html body .sw-item{--ic:#8e99b6;position:relative;gap:12px;min-height:50px;padding:7px 12px 7px 8px;border-radius:15px;color:#dfe5f4;font-size:14.5px;font-weight:600;letter-spacing:.01em;border:1px solid transparent;transition:background-color .18s,border-color .18s,transform .15s}
+html body .sw-item[data-act=A]{--ic:#7B6EF6}html body .sw-item[data-act=B]{--ic:#D4AF37}html body .sw-item[data-act=N]{--ic:#5EC4B7}html body .sw-item[data-act=dev]{--ic:#25D366}
+html body .sw-item .e{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;color:var(--ic);background:color-mix(in srgb,var(--ic) 13%,#12162b);border:1px solid color-mix(in srgb,var(--ic) 32%,transparent)}
+html body .sw-item .e svg{width:19px;height:19px}
+html body .sw-item:hover{background:rgba(255,255,255,.05);color:#fff}
+html body .sw-item:active{transform:scale(.97);filter:none}
+html body .sw-item small{margin-left:auto;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07);font-size:9.5px;font-weight:600;letter-spacing:.04em;opacity:.85}
+html body .sw-item.on{color:#F9E7A8;background:linear-gradient(135deg,rgba(212,175,55,.22),rgba(20,23,43,.9) 75%);border-color:rgba(249,217,118,.55);box-shadow:0 8px 22px -12px rgba(212,175,55,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+html body .sw-item.on .e{color:#1a1405;background:radial-gradient(circle at 34% 26%,#fff3c4,#F9D976 40%,#c9a02f 85%);border-color:#F9D976;box-shadow:0 0 16px rgba(212,175,55,.55)}
+html body .sw-item.on::after{content:"✓";flex:none;width:20px;height:20px;margin-left:auto;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#1a1405;background:linear-gradient(135deg,#F9D976,#D4AF37)}
+html body .sw-item.on small{display:none}
+html body .sw-sep{height:auto;margin:6px 6px 2px;background:none;display:flex;align-items:center;gap:8px}
+html body .sw-sep::before{content:"MORE";font:700 9.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.24em;color:#8e99b6}
+html body .sw-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.4),transparent)}
+html body .sw.open .sw-item{animation:swIn .32s cubic-bezier(.2,.8,.3,1) both}
+html body .sw.open .sw-item:nth-child(2){animation-delay:.04s}html body .sw.open .sw-item:nth-child(3){animation-delay:.08s}html body .sw.open .sw-item:nth-child(5){animation-delay:.14s}html body .sw.open .sw-item:nth-child(6){animation-delay:.18s}
+@keyframes swIn{from{opacity:0;transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){html body .sw.open .sw-item{animation:none}}
+
+/* ---- floating button: orbit ring, soft pulse, floating icon, pop on view change. Pseudo-elements and the icon only, so dragging and open/close keep working. ---- */
+html body .sw-btn{position:relative;opacity:.92;border:1px solid rgba(249,217,118,.5)!important;background:radial-gradient(circle at 34% 28%,#222a52,#10142a 70%);box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 18px rgba(212,175,55,.28),inset 0 1px 0 rgba(255,255,255,.14);color:#F9E7A8;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .sw-btn::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 55%,#5EC4B7 75%,#F9D976 92%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.4px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.4px),#000 calc(100% - 2px));animation:swOrbit 5s linear infinite;filter:drop-shadow(0 0 4px rgba(249,217,118,.7))}
+html body .sw-btn::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;border:1.5px solid rgba(249,217,118,.55);animation:swPulse 3.2s ease-out infinite}
+html body .sw-btn #swIco{display:inline-block;animation:swFloat 4.2s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.9,.3,1.3);filter:drop-shadow(0 0 5px rgba(249,217,118,.55))}
+html body .sw.open .sw-btn::before{animation-duration:1.6s}
+html body .sw.open .sw-btn::after{animation-duration:1.6s}
+html body .sw.open .sw-btn #swIco{transform:rotate(90deg) scale(1.1);animation:none}
+html body .sw.drag .sw-btn::before,html body .sw.drag .sw-btn::after{animation-play-state:paused}
+html body .sw-btn #swIco.pop{animation:swPop .6s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes swOrbit{to{transform:rotate(360deg)}}
+@keyframes swPulse{from{transform:scale(1);opacity:.65}to{transform:scale(1.75);opacity:0}}
+@keyframes swFloat{50%{transform:translateY(-1.5px) rotate(-5deg)}}
+@keyframes swPop{0%{transform:scale(.3) rotate(-120deg);opacity:0}60%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){html body .sw-btn::before,html body .sw-btn::after,html body .sw-btn #swIco{animation:none}html body .sw-btn::after{opacity:.4}}
+
+/* ---- auto-dock: after 10 s unused the button tucks into its screen edge, small and faint but still touchable (js/switcher-fx.js). Uses the individual translate/scale properties so the drag transform is untouched. ---- */
+html body .sw-btn{transition:translate .55s cubic-bezier(.2,.8,.3,1),scale .55s cubic-bezier(.2,.8,.3,1),opacity .55s,border-color .2s,box-shadow .2s,transform .15s}
+html body .sw[data-x=r]{--dk:1}html body .sw[data-x=l]{--dk:-1}
+html body .sw.sw-dock .sw-btn{opacity:.4!important;scale:.8;translate:calc(var(--dk,1)*30px) 0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+html body .sw.sw-dock .sw-btn::before,html body .sw.sw-dock .sw-btn::after{animation-play-state:paused;opacity:.25}
+html body .sw.sw-dock .sw-btn #swIco{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){html body .sw-btn{transition:none}}

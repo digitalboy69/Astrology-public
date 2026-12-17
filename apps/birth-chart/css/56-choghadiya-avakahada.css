@@ -1,0 +1,63 @@
+/* Choghadiya (js/118) and Avakahada Chakra (js/119). Calm: no motion. */
+.chg-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.chg-grid{grid-template-columns:1fr 1fr}}
+.chg-col h6{margin:0 0 6px;font:600 12px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted,#9f9a8f)}
+.chg-r{display:grid;grid-template-columns:78px 1fr auto;gap:8px;align-items:center;margin:0 0 5px;padding:8px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-left:3px solid #6b7390}
+.chg-r b{font-size:14px}.chg-r span{font:12px var(--font-mono);color:var(--text-muted,#9f9a8f)}.chg-r em{font:600 10.5px var(--font-sans);font-style:normal;text-transform:uppercase;letter-spacing:.05em}
+.chg-r.good{border-left-color:#5fd08a}.chg-r.good b,.chg-r.good em{color:#5fd08a}
+.chg-r.bad{border-left-color:#e0725a}.chg-r.bad b,.chg-r.bad em{color:#e0725a}
+.chg-r.mid{border-left-color:#d4af37}.chg-r.mid b,.chg-r.mid em{color:#d4af37}
+.chg-r.now{background:rgba(212,175,55,.14);border-color:var(--gold,#d4af37)}
+.chg-d{margin-top:10px}.chg-d summary{cursor:pointer;color:var(--gold,#d4af37);font-size:13px}
+.chg-keys div{margin:7px 0;font-size:13.5px;line-height:1.5}.chg-keys b.good{color:#5fd08a}.chg-keys b.bad{color:#e0725a}.chg-keys b.mid{color:#d4af37}
+.avk-intro{font-size:14px;line-height:1.6;color:var(--text-muted,#9f9a8f);margin:0 0 12px}
+.avk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.avk-c{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);min-width:0}
+.avk-c small{display:block;font-size:11px;letter-spacing:.04em;color:var(--text-muted,#9f9a8f);margin-bottom:2px}
+.avk-c b{font-weight:600;font-size:14.5px;word-break:break-word}
+.avk-c details{margin-top:6px}.avk-c summary{cursor:pointer;font-size:11.5px;color:var(--gold,#d4af37)}
+.avk-c p{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:var(--text-muted,#c9c4b9)}
+/* Choghadiya panel and Dosha Check */
+.chgp-in{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:0 0 12px}
+.chgp-in label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--text-muted,#9f9a8f)}
+.chgp-in input{padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text-main,#eae6df);font:inherit;font-size:14px}
+.chgp-btn{padding:10px 16px;border-radius:10px;border:1px solid var(--gold,#d4af37);background:rgba(212,175,55,.14);color:var(--gold,#d4af37);font:inherit;font-weight:600;cursor:pointer}
+.dsh-hero{padding:14px 16px;margin:0 0 10px;border-radius:14px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);font-size:15px}
+.dsh-hero b{font-size:24px;color:var(--gold,#d4af37);margin-right:4px}
+.dsh-h{margin:16px 0 8px;font:600 12px var(--font-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--gold,#d4af37)}
+.dsh-c{margin:0 0 8px;border-radius:13px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);border-left:3px solid #6b7390}
+.dsh-c.present{border-left-color:#e0925a}.dsh-c.softened{border-left-color:#d4af37}.dsh-c.clear{border-left-color:#5fd08a}
+.dsh-c>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dsh-c>summary::-webkit-details-marker{display:none}
+.dsh-c>summary b{font-size:14.5px}
+.dsh-p{font:600 10.5px var(--font-sans);text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.dsh-c.present .dsh-p{color:#e0925a}.dsh-c.softened .dsh-p{color:#d4af37}.dsh-c.clear .dsh-p{color:#5fd08a}
+.dsh-c>p,.dsh-c>ul{margin:0;padding:0 14px 10px;font-size:13.5px;line-height:1.6}
+.dsh-c>ul{padding-left:30px;color:var(--text-muted,#c9c4b9)}
+.dsh-sub{color:var(--text-muted,#9f9a8f);font-size:12.5px}
+.dsh-soft{color:#e9c97f}
+.dsh-lv{font-style:normal;font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.25);margin-left:4px}
+.dsh-tag{font-size:11.5px!important;color:var(--text-muted,#9f9a8f)}
+.dsh-none{padding:14px;border-radius:12px;border:1px dashed rgba(95,208,138,.4);color:#5fd08a;font-size:14px}
+/* Today for You */
+.tdy-hero{padding:16px 18px;margin:0 0 12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);border-left:4px solid #6b7390}
+.tdy-hero.good{border-left-color:#5fd08a}.tdy-hero.mid{border-left-color:#d4af37}.tdy-hero.bad{border-left-color:#e0925a}
+.tdy-hero small{display:block;font-size:12px;color:var(--text-muted,#9f9a8f)}
+.tdy-hero b{display:block;font-size:26px;margin:2px 0 4px;font-family:var(--font-serif,serif)}
+.tdy-hero.good b{color:#5fd08a}.tdy-hero.mid b{color:#d4af37}.tdy-hero.bad b{color:#e0925a}
+.tdy-hero p{margin:0 0 6px;font-size:14.5px;line-height:1.55}.tdy-fine{font-size:11.5px;color:var(--text-muted,#9f9a8f)}
+.tdy-two{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 14px}
+@media(min-width:560px){.tdy-two{grid-template-columns:1fr 1fr}}
+.tdy-b{padding:13px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.tdy-b small{display:block;font:600 11px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted,#9f9a8f)}
+.tdy-b b{display:block;font-size:17px;margin:3px 0}.tdy-b span{display:block;font-size:13px;line-height:1.5;color:var(--text-muted,#c9c4b9)}
+.tdy-b em{display:inline-block;margin-top:8px;font:600 10.5px var(--font-sans);font-style:normal;text-transform:uppercase;letter-spacing:.05em;padding:2px 10px;border-radius:99px;border:1px solid currentColor}
+.tdy-b.good em{color:#5fd08a}.tdy-b.bad em{color:#e0925a}.tdy-b.good{border-left:3px solid #5fd08a}.tdy-b.bad{border-left:3px solid #e0925a}
+.tdy-pc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tdy-pc span{padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.tdy-pc small{display:block;font-size:11px;color:var(--text-muted,#9f9a8f)}.tdy-pc b{font-size:13.5px;font-weight:600}
+.tdy-g{display:grid;grid-template-columns:28px 1fr 24px;gap:10px;align-items:center;margin:0 0 6px;padding:9px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+.tdy-g .tdy-gl{font-size:20px;text-align:center}.tdy-g .tdy-gh{display:block;margin-top:1px}.tdy-g b{font-size:14px}.tdy-g span{font-size:12.5px;color:var(--text-muted,#9f9a8f)}
+.tdy-g em{font-style:normal;font-size:18px;text-align:center}.tdy-g.good em{color:#5fd08a}.tdy-g.bad em{color:#6b7390}.tdy-g.good{border-left:3px solid #5fd08a}.tdy-g.bad{border-left:3px solid #3a3f52}
+.tdy-s{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;margin:0 0 5px;padding:8px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-left:3px solid #5fd08a}
+.tdy-s.rk{border-left-color:#e0925a}.tdy-s b{font-size:14px;color:#5fd08a}.tdy-s.rk b{color:#e0925a}.tdy-s span{font:12px var(--font-mono);color:var(--text-muted,#9f9a8f)}.tdy-s em{font:600 10.5px var(--font-sans);font-style:normal;text-transform:uppercase;color:#5fd08a}.tdy-s.rk em{color:#e0925a}
+.tdy-g .tdy-gv{display:block;margin-top:2px;font-size:11.5px;color:#e0a95a}

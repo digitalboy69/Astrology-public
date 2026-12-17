@@ -1,0 +1,8 @@
+/* Optional millisecond field next to Second in the friendly birth-time input. */
+.in-row3.t:has(#inMs){grid-template-columns:1fr 1fr}
+#inMs{width:100%;box-sizing:border-box;min-height:54px;padding:0 14px;border-radius:15px;font:inherit;font-size:16px;color:var(--text-main);background:rgba(255,255,255,.035);border:1px solid var(--border-light);transition:border-color .25s,box-shadow .3s}
+#inMs::placeholder{color:var(--text-muted)}
+#inMs:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(230,199,106,.13)}
+#inMs.ok{border-color:rgba(230,199,106,.5)}
+@media (max-width:400px){#inMs{font-size:15px;padding:0 11px}}
+.in-row3.t:has(#inMs) .in-q2{grid-column:1/-1!important;max-width:none!important;width:auto!important}

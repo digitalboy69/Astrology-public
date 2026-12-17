@@ -1,0 +1,33 @@
+/* Profile sheet luxe layer: opaque surfaces, gradient frame, spinning-ring avatar, glass-sphere profile avatars, glowing active card, tile actions. Only opacity/transform animate. */
+#mainMenuModal{background:radial-gradient(70% 40% at 50% 0%,#1b1840,#0a0c1c 55%,#04060d)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#mainMenuModal .menu-modal-box{border:1.5px solid transparent!important;border-radius:28px!important;box-shadow:0 30px 70px #000,0 0 46px rgba(212,175,55,.12)!important;
+  background:linear-gradient(180deg,#14172b,#0b0e1c 55%) padding-box,conic-gradient(from 210deg,#F9D976,#5EC4B7,#A878FF,#F9D976) border-box!important;background-color:#0d1020!important}
+#mainMenuModal .vx-ph{background:radial-gradient(80% 90% at 50% 0%,rgba(212,175,55,.20),transparent 70%),linear-gradient(180deg,#171a33,#0f1224)!important;border-bottom:1px solid rgba(212,175,55,.18)}
+#mainMenuModal .vx-av{position:relative;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff3c4,#F9D976 35%,#c9a02f 75%)!important;box-shadow:0 0 30px rgba(212,175,55,.5),inset 0 -5px 10px rgba(0,0,0,.25)!important;isolation:isolate}
+#mainMenuModal .vx-av::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,#F9D976,#5EC4B7,#A878FF,#F9D976);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:pfSpin 7s linear infinite;z-index:-1}
+@keyframes pfSpin{to{transform:rotate(360deg)}}
+#mainMenuModal .vx-ph h3{background:linear-gradient(90deg,#c9a02f,#fff3c4,#F9D976,#c9a02f);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#mainMenuModal .vx-quick button{background:#1a1f38!important;border:1px solid rgba(212,175,55,.32)!important;color:#f0e2b0!important;min-height:38px}
+#mainMenuModal .vx-quick button:hover,#mainMenuModal .vx-quick button:active{background:#242a4d!important;border-color:#F9D976!important}
+#mainMenuModal .menu-section>label{color:#F9D976;letter-spacing:.2em}
+#mainMenuModal .cl-acct{border-radius:18px!important;background:linear-gradient(135deg,#142a31,#101a2a)!important;border:1px solid rgba(94,196,183,.4)!important}
+#mainMenuModal .prof-card{background:linear-gradient(135deg,#171b31,#10142a)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;animation:pfIn .45s cubic-bezier(.2,.8,.3,1) both;transition:transform .15s,border-color .2s}
+#mainMenuModal .prof-card:nth-child(2){animation-delay:.06s}#mainMenuModal .prof-card:nth-child(3){animation-delay:.12s}#mainMenuModal .prof-card:nth-child(n+4){animation-delay:.18s}
+@keyframes pfIn{from{opacity:0;transform:translateY(10px)}}
+#mainMenuModal .prof-card:active{transform:scale(.985)}
+#mainMenuModal .prof-card.active{border:1px solid transparent!important;background:linear-gradient(135deg,#2a2412,#14172b 70%) padding-box,linear-gradient(135deg,#F9D976,#5EC4B7) border-box!important;box-shadow:0 10px 26px -12px rgba(212,175,55,.6)!important}
+#mainMenuModal .prof-card::before{background:rgba(255,255,255,.16)}
+#mainMenuModal .prof-card.active::before{background:linear-gradient(180deg,#F9D976,#D4AF37);box-shadow:0 0 12px rgba(212,175,55,.8)}
+#mainMenuModal .prof-av{border-radius:50%;color:#0b0e1a;background-image:radial-gradient(circle at 34% 26%,rgba(255,255,255,.6),transparent 46%),radial-gradient(circle at 50% 118%,rgba(0,0,0,.45),transparent 62%);box-shadow:0 0 16px rgba(255,255,255,.12),inset 0 -3px 6px rgba(0,0,0,.25)}
+#mainMenuModal .prof-card.active .prof-av{box-shadow:0 0 0 2px rgba(249,217,118,.6),0 0 18px rgba(212,175,55,.55),inset 0 -3px 6px rgba(0,0,0,.25)}
+#mainMenuModal .prof-badge{color:#1a1405;background:linear-gradient(135deg,#F9D976,#D4AF37);box-shadow:0 0 12px rgba(212,175,55,.5);font-weight:800}
+#mainMenuModal .prof-info small{color:#a4aec8}
+#mainMenuModal .prof-acts{border-top:1px solid rgba(255,255,255,.08)}
+#mainMenuModal .menu-actions{gap:9px}
+#mainMenuModal .menu-action-btn{border-radius:18px!important;background:linear-gradient(180deg,#171b31,#10142a)!important;border:1px solid rgba(255,255,255,.1)!important;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px!important;font-size:12px!important;line-height:1.25;text-align:center}
+#mainMenuModal .menu-action-btn .action-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:radial-gradient(circle at 34% 28%,rgba(249,217,118,.5),rgba(212,175,55,.16) 70%);box-shadow:0 0 14px rgba(212,175,55,.3)}
+#mainMenuModal #newProfileBtn{flex-direction:row;justify-content:center;gap:10px;color:#1a1405;background:linear-gradient(135deg,#F9D976,#D4AF37)!important;border-color:#F9D976!important;font-weight:800;font-size:14px!important;box-shadow:0 10px 24px -10px rgba(212,175,55,.8)}
+#mainMenuModal #newProfileBtn .action-icon{background:rgba(255,255,255,.35);box-shadow:none;width:32px;height:32px}
+#mainMenuModal #contactDevBtn{flex-direction:row;justify-content:center;gap:10px;background:linear-gradient(135deg,#17352a,#0f2a24)!important;border-color:rgba(37,211,102,.5)!important;color:#bff5d4}
+#mainMenuModal #contactDevBtn .action-icon{background:radial-gradient(circle at 34% 28%,rgba(37,211,102,.6),rgba(37,211,102,.15) 70%);box-shadow:0 0 14px rgba(37,211,102,.35);width:32px;height:32px}
+@media (prefers-reduced-motion:reduce){#mainMenuModal .vx-av::before,#mainMenuModal .prof-card{animation:none}}

@@ -1,0 +1,34 @@
+/* Loader luxe layer (after shell.css). Only opacity/transform animate. */
+.load{gap:20px;background:radial-gradient(60% 46% at 50% 44%,rgba(123,110,246,.30),transparent 72%),radial-gradient(40% 30% at 18% 82%,rgba(0,240,213,.10),transparent 70%),radial-gradient(36% 28% at 85% 14%,rgba(212,175,55,.10),transparent 70%),#03060d}
+.load .orb{width:196px;height:196px}
+.orb .o1{width:70px;height:70px;border-color:rgba(0,240,213,.22)}.orb .o2{width:110px;height:110px;border-color:rgba(123,110,246,.26)}.orb .o3{width:148px;height:148px;border-color:rgba(212,175,55,.28)}
+.orb .p1,.orb .p2,.orb .p3{inset:0;margin:auto}.orb .p1{width:70px;height:70px}.orb .p2{width:110px;height:110px}.orb .p3{width:148px;height:148px}
+.orb b::after{width:8px!important;height:8px!important}
+.orb b{--tc:#D4AF37}
+.orb b::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-left-color:var(--tc);transform:rotate(45deg);opacity:.55;filter:drop-shadow(0 0 4px var(--tc))}
+.orb .p1{--tc:#00F0D5}.orb .p2{--tc:#7B6EF6}.orb .p2::before{transform:rotate(45deg) scaleX(-1)}
+.orb em{width:30px;height:30px;position:relative;box-shadow:0 0 34px 8px rgba(255,190,80,.5),0 0 90px 24px rgba(212,175,55,.18)}
+.orb em::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(255,217,138,.7);animation:llPulse 2.4s ease-out infinite}
+@keyframes llPulse{from{transform:scale(.7);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.ll-aura{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.22),rgba(123,110,246,.12) 45%,transparent 70%);animation:llBreath 4.8s ease-in-out infinite}
+@keyframes llBreath{50%{transform:scale(1.12);opacity:.7}}
+.ll-mand{position:absolute;inset:-22px;pointer-events:none}.ll-mand svg{width:100%;height:100%;overflow:visible}
+.ll-mand g{transform-origin:100px 100px;transform-box:view-box;fill:none}
+.ll-mand .m1{stroke:rgba(249,217,118,.30);stroke-width:.6;animation:spin 70s linear infinite}
+.ll-mand .m2{stroke:rgba(94,196,183,.22);stroke-width:.6;animation:spin 110s linear infinite reverse}
+.ll-mand .m3{stroke:rgba(212,175,55,.45);stroke-width:.7;animation:spin 140s linear infinite}
+.ll-ring{position:absolute;inset:-4px;border-radius:50%;animation:spin 48s linear infinite;pointer-events:none}
+.ll-ring s{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;text-decoration:none;transform:rotate(var(--a)) translateY(-104px) rotate(calc(-1*var(--a)))}
+.ll-ring u{display:block;text-decoration:none;text-align:center;font:15px/20px system-ui,"Segoe UI Symbol",sans-serif;color:#F9D976;text-shadow:0 0 10px rgba(212,175,55,.8);animation:spin 48s linear infinite reverse}
+.ll-stars{position:absolute;inset:0;pointer-events:none}
+.ll-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;animation:llTw 3.6s ease-in-out infinite}
+@keyframes llTw{50%{opacity:.9;transform:scale(var(--z))}}
+.load h1{font-size:16px;background:linear-gradient(90deg,#b9a25a,#F9D976 30%,#fff 50%,#F9D976 70%,#b9a25a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 3.2s linear infinite;text-shadow:none}
+.load .bar{width:168px;height:3px;background:rgba(255,255,255,.09);overflow:hidden}
+.load .bar::after{display:none}
+.ll-fill{position:absolute;inset:0;transform-origin:left;transform:scaleX(.04);transition:transform .35s ease-out;background:linear-gradient(90deg,#00F0D5,#7B6EF6,#F9D976);box-shadow:0 0 10px rgba(212,175,55,.6)}
+.ll-phase{position:relative;display:block;margin-top:-6px;font:400 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.14em;color:#b9c3d9;min-height:12px;opacity:0;text-align:center}
+.ll-phase.in{animation:llPh 1.7s ease both}
+@keyframes llPh{0%{opacity:0;transform:translateY(6px)}18%,80%{opacity:.9;transform:none}100%{opacity:0;transform:translateY(-4px)}}
+@media (max-width:380px){.load .orb{transform:scale(.88)}}
+@media (prefers-reduced-motion:reduce){.ll-aura,.ll-mand g,.ll-ring,.ll-ring u,.ll-stars i,.orb em::after,.load h1{animation:none}.ll-stars i{opacity:.6}.ll-phase{opacity:.9;animation:none}.ll-fill{transition:none}}

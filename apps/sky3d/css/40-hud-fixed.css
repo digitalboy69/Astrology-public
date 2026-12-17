@@ -1,0 +1,21 @@
+/* 3D Sky top-left card: small and FIXED. Same width and height whatever the text (date, time, rising sign, alerts, Moon sign), so nothing resizes
+   while time runs and the switch below it (--hud-b) never moves. Four fixed rows; long text is cut with an ellipsis, never wrapped. */
+html body .viewport-hud{--hudw:246px;display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:20px 24px 28px;gap:5px 5px!important;align-content:start;
+  box-sizing:border-box;width:var(--hudw)!important;max-width:calc(100% - 70px)!important;height:auto;padding:8px 10px 9px!important;border-radius:16px!important;contain:layout style}
+html body .hud-sub{display:none!important}
+html body .hud-datetime{grid-column:1/-1;grid-row:1;display:flex!important;align-items:center;gap:7px;height:20px;margin:0!important;padding:0!important;font-size:15px!important;line-height:20px!important;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+html body .hud-datetime #hudDate{display:inline-block;min-width:11ch}
+html body .hud-datetime .time{display:inline-block;min-width:5ch;text-align:left}
+html body .hud-datetime::after{font-size:13px}
+html body .hud-asc,html body .hud-moon,html body .hud-ska{box-sizing:border-box;height:24px;min-height:24px!important;margin:0!important;padding:0 9px!important;font-size:10.5px!important;line-height:22px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;max-width:100%;width:auto!important}
+html body .hud-asc{grid-column:1/-1;grid-row:2;order:0}
+html body .hud-ska{grid-column:1;grid-row:3;order:0;display:inline-flex!important;align-items:center;gap:6px;padding:0 8px!important}
+html body .hud-ska[style*="display: none"],html body .hud-ska[style*="display:none"]{display:none!important}
+html body .hud-ska,html body .hud-moon{height:28px;min-height:28px!important;line-height:26px!important}
+html body .hud-moon{grid-column:2;grid-row:3;order:0}
+html body .hud-ska[style*="display: none"]~.hud-moon,html body .hud-ska[style*="display:none"]~.hud-moon{grid-column:1/-1}
+html body .hud-asc .asc-nak{display:none}
+html body .hud-asc .asc-pin{margin-left:2px}
+html body .hud-moon .nk-w{display:none}
+@media (min-width:821px){html body .viewport-hud{--hudw:262px;top:20px;left:20px}}
+@media (max-width:360px){html body .viewport-hud{--hudw:232px}html body .hud-datetime{font-size:14px!important}}

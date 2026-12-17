@@ -1,0 +1,45 @@
+/* ==========================================================================
+   GLASS LOOK  (shared by the shell and all apps; only active while <html class="lg">; every rule is scoped by html.lg + data-app)
+   Calm and mature: deep neutral dark, a faint warm glow, hairline borders, one soft top highlight.
+   Speed: blur is used ONLY on bars, menus and popups (a few big surfaces). Cards are plain translucent fills, no blur.
+   Switch: main menu Settings -> "Glass look" (shared/liquid-glass.js).
+   ========================================================================== */
+html.lg{
+  --g-line:rgba(255,255,255,.09);
+  --g-line2:rgba(255,255,255,.15);
+  --g-fill:rgba(255,255,255,.045);
+  --g-fill2:rgba(255,255,255,.075);
+  --g-top:inset 0 1px 0 rgba(255,255,255,.06);
+  --g-chrome:rgba(12,14,22,.74);
+  --g-pop:rgba(16,18,28,.90);
+  --g-blur:blur(16px);
+  --g-ambient:radial-gradient(90% 55% at 50% -12%,rgba(212,175,55,.10),transparent 70%),radial-gradient(70% 45% at 100% 105%,rgba(80,100,150,.14),transparent 72%);
+}
+/* ---------------- BIRTH CHART ---------------- */
+html.lg[data-app="bc"]{--bg-card:rgba(24,27,38,.72);--bg-card-hover:rgba(34,38,52,.80);--border-light:rgba(255,255,255,.09);--border-lighter:rgba(255,255,255,.18);--shadow-glass:0 10px 28px rgba(0,0,0,.35);background:#07080d}
+html.lg[data-app="bc"] body{background:var(--g-ambient),#07080d;background-attachment:fixed}
+/* cards that had a hard-coded dark colour: same fill as the rest, so everything matches */
+html.lg[data-app="bc"] :is(.ac-card,.ac-date button,.ac-date input,.ac-row,.avx-pr,.avx-tab,.bb-bars,.bb-how,.fm-d,.fm-read,.fm-yrs,.hm-c,.hm-pl,.hm-search,.vg-tile,.vl-cell,.vx-h,.vx-pl,.vxa-h,.vxa-mx,.vxa-p):not(.on,.active,.selected,.current){background-color:rgba(24,27,38,.72);border-color:var(--g-line)}
+/* bars and popups: the only places with blur */
+html.lg[data-app="bc"] .site-header{background:var(--g-chrome);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-bottom:1px solid var(--g-line);box-shadow:none}
+html.lg[data-app="bc"] .app-tabbar{background:var(--g-chrome);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-color:var(--g-line)}
+html.lg[data-app="bc"] :is(.modal-box,.pd-modal-box,.export-modal-box,.df-modal){background:var(--g-pop);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--g-line2);box-shadow:var(--g-top),0 24px 60px rgba(0,0,0,.55)}
+html.lg[data-app="bc"] :is(.modal-overlay,.pd-modal-overlay,.export-modal-overlay){background:rgba(4,5,10,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ---------------- 3D SKY ---------------- */
+html.lg[data-app="3d"] :is(.topbar,.timeline,.sidepanel){background:rgba(8,11,20,.76);border-color:var(--g-line);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-top)}
+html.lg[data-app="3d"] :is(.viewport-hud,.vp-btn,.viewport-legend,.view-switch,.sol-sub){border-color:var(--g-line)}
+html.lg[data-app="3d"] :is(.pdmodal,.tm-card){background:var(--g-pop);border:1px solid var(--g-line2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--g-top),0 24px 60px rgba(0,0,0,.55)}
+html.lg[data-app="3d"] .tm-wheels{background:rgba(255,255,255,.035)}
+/* ---------------- NOTEPAD ---------------- */
+html.lg[data-app="np"]:not([data-theme="parch"]){--bg2:rgba(255,255,255,.025);--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--paper:rgba(255,255,255,.04);--sh:0 16px 44px rgba(0,0,0,.5)}
+html.lg[data-app="np"]:not([data-theme="parch"]):not([data-theme="night"]) :is(body,.app){background:var(--g-ambient),#07080d;background-attachment:fixed}
+html.lg[data-app="np"][data-theme="night"] :is(body,.app){background:#000}
+html.lg[data-app="np"][data-theme="parch"]{--bg2:rgba(255,255,255,.35);--panel:rgba(255,255,255,.55);--panel2:rgba(255,255,255,.7);--paper:rgba(255,255,255,.6)}
+html.lg[data-app="np"]:not([data-theme="parch"]) :is(.md,.cmd,.pal){background:var(--g-pop);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--g-line2);box-shadow:var(--g-top),0 24px 60px rgba(0,0,0,.55)}
+html.lg[data-app="np"]:not([data-theme="parch"]) .top{background:var(--g-chrome);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+/* ---------------- SHELL (menu, popups) ---------------- */
+html.lg .sw-btn{background:var(--g-chrome);border-color:var(--g-line2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.lg .sw-menu{background:var(--g-pop);border:1px solid var(--g-line2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--g-top),0 20px 48px rgba(0,0,0,.5)}
+html.lg #qnote,html.lg .vs-box{background:var(--g-pop);border:1px solid var(--g-line2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--g-top),0 24px 56px rgba(0,0,0,.55)}
+html.lg .sw-item.on{background:rgba(212,162,74,.16);color:#f0d9a8;box-shadow:inset 0 0 0 1px rgba(212,162,74,.35)}
+@media print{html.lg *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}

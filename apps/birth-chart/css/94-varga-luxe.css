@@ -1,0 +1,64 @@
+/* ---- Divisional Charts luxe layer (tab panel-vargas): glass toolbar, glowing tile picker, gradient D-code header, chart stage glow,
+   glossy tabs, lifted cards. Only opacity/transform animate; reduced-motion safe. ---- */
+#panel-vargas{--vge:cubic-bezier(.16,1,.3,1)}
+#panel-vargas .varga-toolbar{border-radius:22px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(120% 80% at 0% 0%,rgba(212,175,55,.1),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -28px #000;animation:vgIn .6s var(--vge) both}
+#panel-vargas .vg-rail{scrollbar-width:none}
+#panel-vargas .vg-tile{position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.015));transition:transform .35s var(--vge),border-color .25s,box-shadow .3s,background .3s;-webkit-tap-highlight-color:transparent}
+#panel-vargas .vg-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 45%);pointer-events:none;opacity:.6}
+#panel-vargas .vg-tile:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.45)}
+#panel-vargas .vg-tile:active{transform:scale(.96)}
+#panel-vargas .vg-tile.active{border-color:rgba(240,215,122,.9);background:radial-gradient(120% 100% at 50% 0%,rgba(212,175,55,.32),rgba(212,175,55,.06) 70%);box-shadow:0 0 0 1px rgba(212,175,55,.3),0 16px 30px -14px rgba(212,175,55,.65);transform:translateY(-2px)}
+#panel-vargas .vg-tile.active b,#panel-vargas .vg-tile.active strong{color:var(--gold-bright)}
+#panel-vargas .varga-select,#panel-vargas .outer-chk,#panel-vargas .varga-style-toggle,#panel-vargas .vx-3d-btn{border-radius:999px}
+#panel-vargas .varga-select{border:1px solid rgba(255,255,255,.12);background-color:rgba(0,0,0,.32)}
+#panel-vargas .varga-select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+#panel-vargas .outer-chk{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+#panel-vargas .outer-chk:has(input:checked){border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.08)}
+#panel-vargas .varga-style-toggle{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);padding:3px}
+#panel-vargas .varga-style-btn{border-radius:999px;transition:background .3s var(--vge),color .2s,transform .2s}
+#panel-vargas .varga-style-btn.active{background:linear-gradient(135deg,#f0d77a,#c99a2e);color:#111;box-shadow:0 8px 18px -8px rgba(212,175,55,.8)}
+#panel-vargas .varga-style-btn:active{transform:scale(.96)}
+#panel-vargas .vx-3d-btn{border:1px solid rgba(212,175,55,.45);background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(212,175,55,.04));transition:transform .25s var(--vge),box-shadow .25s}
+#panel-vargas .vx-3d-btn:hover{box-shadow:0 10px 22px -12px rgba(212,175,55,.8)}#panel-vargas .vx-3d-btn:active{transform:scale(.96)}
+#panel-vargas .varga-chip{border-radius:999px;transition:transform .25s var(--vge),border-color .2s,background .2s}
+#panel-vargas .varga-chip.active{background:linear-gradient(135deg,#f0d77a,#c99a2e);color:#111;border-color:transparent;box-shadow:0 8px 18px -8px rgba(212,175,55,.8)}
+/* chart card */
+#panel-vargas .varga-card{border-radius:24px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 46px -30px #000;animation:vgIn .6s .06s var(--vge) both}
+#panel-vargas .varga-code{font-size:46px;line-height:1;background:linear-gradient(135deg,#fff3c4,#f0d77a 45%,#b8892a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px rgba(212,175,55,.35))}
+#panel-vargas .varga-name{letter-spacing:.02em}
+#panel-vargas .varga-sanskrit{letter-spacing:.04em}
+#panel-vargas .varga-asc-tag{border-radius:16px;border:1px solid rgba(212,175,55,.35);background:radial-gradient(120% 120% at 0% 0%,rgba(212,175,55,.18),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#panel-vargas .varga-chart-container{position:relative;border-radius:22px;isolation:isolate;background:radial-gradient(75% 60% at 50% 40%,rgba(212,175,55,.1),transparent 70%),rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.06)}
+#panel-vargas .chart-dl-btn-single{border-radius:999px;background:linear-gradient(135deg,#f0d77a,#c99a2e);color:#111;border:none;box-shadow:0 10px 22px -10px rgba(212,175,55,.8);transition:transform .25s var(--vge)}
+#panel-vargas .chart-dl-btn-single:active{transform:scale(.95)}
+/* tabs + panes */
+#panel-vargas .vx-tabs{border-radius:999px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.09);padding:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#panel-vargas .vx-tabs button{border-radius:999px;transition:background .3s var(--vge),color .2s,transform .2s}
+#panel-vargas .vx-tabs button.on{background:linear-gradient(135deg,#f0d77a,#c99a2e);color:#111;box-shadow:0 8px 18px -8px rgba(212,175,55,.8)}
+#panel-vargas .vx-pane>*{animation:vgIn .5s var(--vge) both}
+#panel-vargas .vx-pane>*:nth-child(2){animation-delay:.06s}#panel-vargas .vx-pane>*:nth-child(3){animation-delay:.12s}#panel-vargas .vx-pane>*:nth-child(4){animation-delay:.18s}#panel-vargas .vx-pane>*:nth-child(5){animation-delay:.24s}
+#panel-vargas .gl-hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(212,175,55,.38);background:radial-gradient(120% 120% at 0% 0%,rgba(212,175,55,.2),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));box-shadow:0 18px 38px -24px rgba(212,175,55,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+#panel-vargas .gl-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);transform:translateX(-120%);animation:vgSheen 7s 1.5s ease-in-out infinite;pointer-events:none}
+#panel-vargas .gl-sym{border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff3c4,#f0d77a 45%,#b8892a);box-shadow:0 0 26px -4px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+#panel-vargas .gl-card,#panel-vargas .vx-pl,#panel-vargas .vx-gl,#panel-vargas .vx-body,#panel-vargas .vx-hs,#panel-vargas .vx-note,#panel-vargas .vx-bar{border-radius:20px}
+#panel-vargas .gl-card{border:1px solid rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#panel-vargas .gl-pt{border-radius:14px;transition:transform .35s var(--vge),box-shadow .3s}
+#panel-vargas .gl-pt:hover{translate:0 -2px;box-shadow:0 12px 22px -16px #000}
+#panel-vargas .vxh{border-radius:16px;position:relative;overflow:hidden;transition:transform .35s var(--vge),border-color .25s,box-shadow .3s;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+#panel-vargas .vxh:hover{translate:0 -3px;box-shadow:0 14px 24px -16px #000}
+#panel-vargas .vxh:not(.vxh-empty){background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02))}
+#panel-vargas .gl-two>*{border-radius:16px}
+#panel-vargas .vx-bar,#panel-vargas .gl-cnt{border-radius:999px;overflow:hidden}
+#panel-vargas .varga-footer{border-radius:16px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.06)}
+#panel-vargas .vgg{border-radius:20px;border:1px solid rgba(212,175,55,.28);background:linear-gradient(160deg,rgba(212,175,55,.08),rgba(255,255,255,.015))}
+@keyframes vgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes vgSheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){#panel-vargas *,#panel-vargas *::before{animation:none !important;transition:none !important}}
+/* beat the older !important transitions on tiles and rows */
+#panel-vargas .vg-tile{transition:transform .35s var(--vge),border-color .25s,box-shadow .3s,background .3s !important}
+#panel-vargas .gl-r{border-radius:14px;padding:9px 10px;background:linear-gradient(90deg,rgba(255,255,255,.055),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:transform .35s var(--vge),background .25s !important}
+#panel-vargas .gl-p i{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.18),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#panel-vargas .gl-p{font-weight:600;color:var(--text-main)}
+#panel-vargas .vg-tile small,#panel-vargas .vg-tile span{letter-spacing:.04em}
+#panel-vargas .gl-card h5{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid rgba(212,175,55,.16)}
+#panel-vargas .gl-r.k{border-left-color:#D4AF37}#panel-vargas .gl-r.t{border-left-color:#5EC4B7}#panel-vargas .gl-r.d{border-left-color:#E25555}

@@ -1,0 +1,30 @@
+/* My Chart > Chara Karakas: a ranked ladder. Rank 1 (Atmakaraka) is the hero; each row shows the planet orb, role, sign, degree and a
+   glowing bar for how far through the sign it is (degree out of 30). Only transform/opacity animate. */
+.ck{display:grid;gap:9px;counter-reset:ck}
+.ck-card{position:relative;display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;grid-template-areas:"rank orb id deg" "rank orb bar bar" "desc desc desc desc";gap:2px 11px;align-items:center;padding:12px 13px 12px 10px;border-radius:20px;border:1px solid color-mix(in srgb,var(--pc) 26%,rgba(255,255,255,.07));background:radial-gradient(110% 140% at 0% 50%,color-mix(in srgb,var(--pc) 17%,transparent),transparent 62%),#10131e;overflow:hidden;animation:ckIn .5s var(--bx-ease,cubic-bezier(.2,.8,.2,1)) both;animation-delay:calc(var(--i)*55ms);transition:transform .18s,border-color .2s,box-shadow .2s}
+.ck-card:active{transform:scale(.985)}
+.ck-card.karaka-primary{border-color:color-mix(in srgb,var(--pc) 55%,transparent)}
+.ck-rank{grid-area:rank;justify-self:center;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;font:700 12px var(--font-sans,system-ui);color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,#0b0d14);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent)}
+.ck-orb{grid-area:orb;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:22px;color:#10131e;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9) 0,rgba(255,255,255,.25) 12%,transparent 30%),radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc) 45%,color-mix(in srgb,var(--pc) 45%,#000));box-shadow:inset -5px -6px 10px rgba(0,0,0,.4),0 0 18px color-mix(in srgb,var(--pc) 45%,transparent)}
+.ck-id{grid-area:id;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ck-role{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--pc) 70%,#fff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-id>b{font-size:17px;font-weight:700;color:#fff;width:fit-content}
+.ck-sign{font-size:12px;color:var(--text-muted,#a9afc4)}
+.ck-deg{grid-area:deg;display:flex;flex-direction:column;align-items:flex-end;padding:6px 10px;border-radius:12px;background:rgba(0,240,213,.09);border:1px solid rgba(0,240,213,.28)}
+.ck-deg b{font:700 13px var(--font-mono,ui-monospace,monospace);color:#7ff5e6;white-space:nowrap}
+.ck-deg small{font-size:9.5px;color:#7a86a0;letter-spacing:.06em}
+.ck-bar{grid-area:bar;height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:7px}
+.ck-bar i{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 55%,#000),var(--pc));box-shadow:0 0 10px var(--pc);transform-origin:left;transform:scaleX(var(--s,.5));animation:ckGrow .8s var(--bx-ease,cubic-bezier(.2,.8,.2,1)) both;animation-delay:calc(var(--i)*55ms + .15s)}
+.ck-desc{grid-area:desc;margin:8px 0 0 3px;font-size:12px;line-height:1.45;color:#aab1c7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* hero: the Atmakaraka */
+.ck-hero{grid-template-columns:34px 64px minmax(0,1fr) auto;padding:16px 14px 14px 10px;border-color:color-mix(in srgb,var(--pc) 70%,transparent);box-shadow:0 14px 34px -16px var(--pc)}
+.ck-hero .ck-orb{width:64px;height:64px;font-size:30px}
+.ck-hero .ck-id>b{font-size:22px}
+.ck-hero .ck-role{color:#ffe29a}
+.ck-hero .ck-bar{height:8px}
+.ck-hero .ck-desc{-webkit-line-clamp:3;font-size:12.5px}
+@keyframes ckIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ckGrow{from{transform:scaleX(0)}}
+@media(min-width:900px){.ck{grid-template-columns:1fr 1fr}.ck-hero{grid-column:1/-1}}
+@media(max-width:380px){.ck-card{grid-template-columns:28px 40px minmax(0,1fr) auto;gap:2px 9px}.ck-orb{width:40px;height:40px;font-size:19px}.ck-hero{grid-template-columns:28px 54px minmax(0,1fr) auto}.ck-hero .ck-orb{width:54px;height:54px;font-size:26px}}
+@media(prefers-reduced-motion:reduce){.ck-card,.ck-bar i{animation:none}}

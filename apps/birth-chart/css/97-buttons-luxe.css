@@ -1,0 +1,51 @@
+/* Birth Chart buttons: the same button language as 3D Sky (apps/sky3d/css/39-sky-buttons.css, from the planet popup).
+   Glass pills that spring on press, gold glowing active pill with an underline sweep, gold primary with a light sheen, glass secondary, round close.
+   Only transform/opacity animate. Panel-specific looks (Dasha, Varga Studio, Tools tiles, bottom dock) keep their own classes and are not touched. */
+:root{--bx-gold1:#ffe29a;--bx-gold2:#f4c45c;--bx-gold3:#c99432;--bx-ease:cubic-bezier(.2,.8,.2,1)}
+/* ---- pills / toggles ---- */
+html body :is(.df-pill,.cl-chip,.pl-chip,.filter-chip,.varga-style-btn,.dl-pre,.dl-pbtn,.dl-nb,.dl-hop,.hr-tb,.le-fp){position:relative;overflow:hidden;border-radius:999px;transition:transform .18s var(--bx-ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+html body :is(.df-pill,.cl-chip,.pl-chip,.filter-chip,.varga-style-btn,.dl-pre,.dl-pbtn,.dl-nb,.dl-hop,.hr-tb,.le-fp):not(.on):not(.active){background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--text-muted,#a9afc4)}
+html body :is(.df-pill,.cl-chip,.pl-chip,.filter-chip,.varga-style-btn,.dl-pre,.dl-pbtn,.dl-nb,.dl-hop,.hr-tb,.le-fp):active{transform:scale(.93)}
+html body :is(.df-pill,.cl-chip,.pl-chip,.filter-chip,.varga-style-btn,.dl-pre,.dl-pbtn,.dl-nb,.dl-hop,.hr-tb,.le-fp):is(.on,.active){color:#fff;background:linear-gradient(135deg,rgba(201,148,50,.8),rgba(120,84,20,.65));border:1px solid var(--bx-gold2);box-shadow:0 8px 20px -8px rgba(244,196,92,.75)}
+html body :is(.df-pill,.cl-chip,.pl-chip,.filter-chip,.varga-style-btn,.dl-pre,.dl-pbtn,.dl-nb,.dl-hop,.hr-tb,.le-fp):is(.on,.active)::after{content:'';position:absolute;left:16%;right:16%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:bxLine .5s var(--bx-ease) both}
+@keyframes bxLine{from{opacity:0;transform:scaleX(.2)}to{opacity:.9;transform:none}}
+/* ---- primary gold ---- */
+html body :is(.btn-primary,.btn-cast,.aw-btn.pri,.ml-btn.pri,.aix-gold,.export-download-btn,.le-btn.pri){position:relative;overflow:hidden;color:#14110a;font-weight:700;letter-spacing:.02em;border:0;background:linear-gradient(135deg,var(--bx-gold1),var(--bx-gold2) 55%,var(--bx-gold3));box-shadow:0 12px 26px -12px rgba(244,196,92,.7),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s var(--bx-ease),box-shadow .25s,filter .2s}
+html body :is(.btn-primary,.btn-cast,.aw-btn.pri,.ml-btn.pri,.aix-gold,.export-download-btn,.le-btn.pri)::after{content:'';position:absolute;inset:0 auto 0 0;width:32%;height:auto;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-160%) skewX(-18deg);transition:none}
+html body :is(.btn-primary,.btn-cast,.aw-btn.pri,.ml-btn.pri,.aix-gold,.export-download-btn,.le-btn.pri):hover{transform:translateY(-2px);filter:none;box-shadow:0 16px 30px -12px rgba(244,196,92,.85),inset 0 1px 0 rgba(255,255,255,.55)}
+html body :is(.btn-primary,.btn-cast,.aw-btn.pri,.ml-btn.pri,.aix-gold,.export-download-btn,.le-btn.pri):is(:hover,:active)::after{animation:bxSheen .7s var(--bx-ease) both}
+html body :is(.btn-primary,.btn-cast,.aw-btn.pri,.ml-btn.pri,.aix-gold,.export-download-btn,.le-btn.pri):active{transform:scale(.96)}
+html body :is(.btn-primary,.btn-cast,.aw-btn.pri,.ml-btn.pri,.aix-gold,.export-download-btn,.le-btn.pri):disabled{opacity:.5;transform:none;box-shadow:none}
+@keyframes bxSheen{from{transform:translateX(-160%) skewX(-18deg)}to{transform:translateX(520%) skewX(-18deg)}}
+/* ---- glass secondary ---- */
+html body :is(.btn-ghost,.export-ghost,.ml-btn.ghost,.aw-btn:not(.pri),.aw-ib,.aix-btn:not(.aix-gold):not(.aix-danger),.cl-btn,.exb-mini,.hms-btn,.chgp-btn,.chart-dl-btn-single,.dl-btn,.menu-action-btn,.le-btn:not(.pri)){border-radius:14px;border:1px solid rgba(244,196,92,.28);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:var(--bx-gold1);box-shadow:0 6px 14px -8px rgba(0,0,0,.8);transition:transform .18s var(--bx-ease),border-color .2s,background-color .2s,box-shadow .2s}
+html body :is(.btn-ghost,.export-ghost,.ml-btn.ghost,.aw-btn:not(.pri),.aw-ib,.aix-btn:not(.aix-gold):not(.aix-danger),.cl-btn,.exb-mini,.hms-btn,.chgp-btn,.chart-dl-btn-single,.dl-btn,.menu-action-btn,.le-btn:not(.pri)):hover{border-color:rgba(244,196,92,.65);box-shadow:0 10px 22px -10px rgba(244,196,92,.45)}
+html body :is(.btn-ghost,.export-ghost,.ml-btn.ghost,.aw-btn:not(.pri),.aw-ib,.aix-btn:not(.aix-gold):not(.aix-danger),.cl-btn,.exb-mini,.hms-btn,.chgp-btn,.chart-dl-btn-single,.dl-btn,.menu-action-btn,.le-btn:not(.pri)):active{transform:scale(.93)}
+/* ---- danger: same shape and press, red tint ---- */
+html body :is(.danger,.aix-danger){border-radius:14px;transition:transform .18s var(--bx-ease),box-shadow .2s}
+html body :is(.danger,.aix-danger):active{transform:scale(.93)}
+/* ---- round close buttons turn ---- */
+html body :is(.pd-modal-close,.sh-x){border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(10,14,25,.78);transition:transform .25s var(--bx-ease),color .2s,border-color .2s}
+html body :is(.pd-modal-close,.sh-x):hover{transform:rotate(90deg);color:#f0d9a8;border-color:rgba(244,196,92,.55)}
+html body :is(.pd-modal-close,.sh-x):active{transform:rotate(90deg) scale(.88)}
+@media(hover:none){html body :is(.pd-modal-close,.sh-x):hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html body :is(.btn-primary,.btn-cast,.aw-btn,.ml-btn,.aix-gold,.export-download-btn)::after,html body :is(.df-pill,.cl-chip,.pl-chip,.filter-chip)::after{animation:none!important}html body button{transition:none!important}}
+/* ---- classes found in the other panels (Export, Dasha, Match, Rectify) ---- */
+html body :is(.exb-step button:not(.exb-mini):not(.exb-pdf),.rs-chip,.rs-tab,.dtf-chip,.dl-sc,.dl-sg,.le-vbtn,.le-chip,.le-sg){position:relative;overflow:hidden;border-radius:999px;transition:transform .18s var(--bx-ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+html body :is(.exb-step button:not(.exb-mini):not(.exb-pdf),.rs-chip,.rs-tab,.dtf-chip,.dl-sc,.dl-sg,.le-vbtn,.le-chip,.le-sg):active{transform:scale(.93)}
+html body :is(.exb-step button:not(.exb-mini):not(.exb-pdf),.rs-chip,.rs-tab,.dtf-chip,.dl-sc,.dl-sg,.le-vbtn,.le-chip,.le-sg):is(.on,.active){color:#fff;background:linear-gradient(135deg,rgba(201,148,50,.8),rgba(120,84,20,.65));border:1px solid var(--bx-gold2);box-shadow:0 8px 20px -8px rgba(244,196,92,.75)}
+html body :is(.exb-step button:not(.exb-mini):not(.exb-pdf),.rs-chip,.rs-tab,.dtf-chip,.dl-sc,.dl-sg,.le-vbtn,.le-chip,.le-sg):is(.on,.active)::after{content:'';position:absolute;left:16%;right:16%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:bxLine .5s var(--bx-ease) both}
+html body :is(.exb-b2,.dtf-btn.gold,.le-btn-gold,.le-btn-go,.mt-go,.rect-fullcalc-btn,.tt-check-btn,.drev-go){position:relative;overflow:hidden;color:#14110a!important;font-weight:700;border:0;background:linear-gradient(135deg,var(--bx-gold1),var(--bx-gold2) 55%,var(--bx-gold3))!important;box-shadow:0 12px 26px -12px rgba(244,196,92,.7),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s var(--bx-ease),box-shadow .25s}
+html body :is(.exb-b2,.dtf-btn.gold,.le-btn-gold,.le-btn-go,.mt-go,.rect-fullcalc-btn,.tt-check-btn,.drev-go)::after{content:'';position:absolute;inset:0 auto 0 0;width:32%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-160%) skewX(-18deg)}
+html body :is(.exb-b2,.dtf-btn.gold,.le-btn-gold,.le-btn-go,.mt-go,.rect-fullcalc-btn,.tt-check-btn,.drev-go):is(:hover,:active)::after{animation:bxSheen .7s var(--bx-ease) both}
+html body :is(.exb-b2,.dtf-btn.gold,.le-btn-gold,.le-btn-go,.mt-go,.rect-fullcalc-btn,.tt-check-btn,.drev-go):active{transform:scale(.96)}
+html body :is(.exb-b1,.exb-pdf,.exb-mini,.dtf-btn:not(.gold),.mt-swap,.rect-3d-btn,.rect-scan-btn,.drev-clear,.vax-btn,.le-btn:not(.le-btn-gold):not(.le-btn-go)){border-radius:14px;border:1px solid rgba(244,196,92,.28);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:var(--bx-gold1);transition:transform .18s var(--bx-ease),border-color .2s,box-shadow .2s}
+html body :is(.exb-b1,.exb-pdf,.exb-mini,.dtf-btn:not(.gold),.mt-swap,.rect-3d-btn,.rect-scan-btn,.drev-clear,.vax-btn,.le-btn:not(.le-btn-gold):not(.le-btn-go)):hover{border-color:rgba(244,196,92,.65);box-shadow:0 10px 22px -10px rgba(244,196,92,.45)}
+html body :is(.exb-b1,.exb-pdf,.exb-mini,.dtf-btn:not(.gold),.mt-swap,.rect-3d-btn,.rect-scan-btn,.drev-clear,.vax-btn,.le-btn:not(.le-btn-gold):not(.le-btn-go)):active{transform:scale(.93)}
+html body .exb-step button:not(.exb-mini):not(.exb-pdf){border-radius:16px;white-space:nowrap;padding-left:10px;padding-right:10px;font-size:13.5px}
+@media(max-width:400px){html body .exb-step button:not(.exb-mini):not(.exb-pdf){font-size:12.5px;padding-left:5px;padding-right:5px;min-width:0}}
+/* ---- chart-style toggles (Home, My Chart, Prashna) ---- */
+html body :is(.ov-toggle,.hm-cs,.prn-sw) button{position:relative;overflow:hidden;border-radius:999px;transition:transform .18s var(--bx-ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+html body :is(.ov-toggle,.hm-cs,.prn-sw) button:active{transform:scale(.93)}
+html body :is(.ov-toggle,.hm-cs,.prn-sw) button.on{color:#fff;background:linear-gradient(135deg,rgba(201,148,50,.85),rgba(120,84,20,.7));border:1px solid var(--bx-gold2);box-shadow:0 8px 20px -8px rgba(244,196,92,.75)}
+html body :is(.ov-toggle,.hm-cs,.prn-sw) button.on::after{content:'';position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:bxLine .5s var(--bx-ease) both}

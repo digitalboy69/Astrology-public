@@ -1,0 +1,19 @@
+/* Notepad buttons in the same language as 3D Sky / Birth Chart (spring press, glow on active, light sheen on the main button),
+   but coloured from the notepad theme variables so every theme keeps its own accent. Only transform/opacity animate. */
+:root{--bx-ease:cubic-bezier(.2,.8,.2,1)}
+.btn,.chip,.ib,.pill,.newbtn,.qb{transition:transform .18s var(--bx-ease),border-color .2s,background-color .25s,color .2s,box-shadow .25s,filter .15s}
+.btn:active,.chip:active,.ib:active,.pill:active,.qb:active{transform:scale(.93)}
+.btn.p,.newbtn{position:relative;overflow:hidden;box-shadow:0 12px 26px -12px color-mix(in srgb,var(--acc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.p::after,.newbtn::after{content:'';position:absolute;inset:0 auto 0 0;width:32%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-18deg)}
+.btn.p:hover::after,.btn.p:active::after,.newbtn:hover::after,.newbtn:active::after{animation:bxSheen .7s var(--bx-ease) both}
+.btn.p:hover,.newbtn:hover{transform:translateY(-2px);filter:none}
+.btn.p:active,.newbtn:active{transform:scale(.96)}
+.chip{position:relative;overflow:hidden}
+.chip.on{box-shadow:0 8px 20px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
+.chip.on::after{content:'';position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);animation:bxLine .5s var(--bx-ease) both}
+.btn:not(.p):not(.d){border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.btn:not(.p):not(.d):hover{border-color:color-mix(in srgb,var(--acc) 60%,transparent);filter:none;box-shadow:0 10px 22px -10px color-mix(in srgb,var(--acc) 45%,transparent)}
+[data-theme="parch"] .btn:not(.p):not(.d){background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.3))}
+@keyframes bxSheen{from{transform:translateX(-160%) skewX(-18deg)}to{transform:translateX(520%) skewX(-18deg)}}
+@keyframes bxLine{from{opacity:0;transform:scaleX(.2)}to{opacity:.9;transform:none}}
+@media(prefers-reduced-motion:reduce){.btn.p::after,.newbtn::after,.chip.on::after{animation:none!important}.btn,.chip,.ib,.pill,.newbtn,.qb{transition:none}}

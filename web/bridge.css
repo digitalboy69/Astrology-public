@@ -1,0 +1,18 @@
+.vax-top-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 14px; background: rgba(16, 14, 22, 0.94);
+  border-bottom: 1px solid rgba(212, 162, 74, 0.22);
+  font-family: system-ui, -apple-system, sans-serif; font-size: 12px; color: #e8dcc4;
+  position: sticky; top: 0; z-index: 950; backdrop-filter: blur(8px);
+}
+.vax-pill {
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(212, 162, 74, 0.14); color: #e6c173; font-weight: 600;
+}
+.vax-bar-right { display: flex; align-items: center; gap: 8px; }
+.vax-bar-ctl {
+  background: rgba(255, 255, 255, 0.06); color: #f5ebd6;
+  border: 1px solid rgba(212, 162, 74, 0.3); border-radius: 8px;
+  padding: 4px 10px; font-size: 12px; cursor: pointer;
+}
+.vax-busy { opacity: 0.72; pointer-events: none; transition: opacity 120ms ease; }

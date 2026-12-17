@@ -1,0 +1,40 @@
+/* One button language for 3D Sky, taken from the planet popup (css/37): glass pills that spring on press, gold pills with a glow and
+   an underline sweep when on, gold primary buttons with a light sheen, round close buttons that turn. Only transform/opacity animate. */
+:root{--bx-gold1:#ffe29a;--bx-gold2:#f4c45c;--bx-gold3:#c99432;--bx-ease:cubic-bezier(.2,.8,.2,1)}
+/* ---- pills / toggles ---- */
+html body :is(.filter-chip,.speed-chip,.cam-mode-btn,.tl-zoom button,.view-switch button,.sol-sub button,.panel-tab,.ui-all,.ax-seg button,.pbtn){position:relative;overflow:hidden;border-radius:999px;transition:transform .18s var(--bx-ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+html body :is(.filter-chip,.speed-chip,.cam-mode-btn,.tl-zoom button,.view-switch button,.sol-sub button,.panel-tab,.ui-all,.ax-seg button,.pbtn):not(.active):not(.on){background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--text-dim,#a9afc4)}
+html body :is(.filter-chip,.speed-chip,.cam-mode-btn,.tl-zoom button,.view-switch button,.sol-sub button,.panel-tab,.ui-all,.ax-seg button,.pbtn):active{transform:scale(.93)}
+html body :is(.filter-chip,.speed-chip,.cam-mode-btn,.tl-zoom button,.sol-sub button,.ax-seg button,.pbtn).active,html body :is(.filter-chip,.speed-chip,.cam-mode-btn,.tl-zoom button,.sol-sub button,.ax-seg button,.pbtn).on{color:#fff;background:linear-gradient(135deg,rgba(201,148,50,.75),rgba(120,84,20,.6));border:1px solid var(--bx-gold2);box-shadow:0 8px 20px -8px rgba(244,196,92,.75)}
+html body :is(.filter-chip,.speed-chip,.cam-mode-btn,.tl-zoom button,.sol-sub button,.ax-seg button,.pbtn).active::after{content:'';position:absolute;left:16%;right:16%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:bxLine .5s var(--bx-ease) both}
+html body .view-switch button.active{background:linear-gradient(135deg,var(--bx-gold1),var(--bx-gold2) 55%,var(--bx-gold3));color:#14110a;box-shadow:0 8px 20px -8px rgba(244,196,92,.75)}
+@keyframes bxLine{from{opacity:0;transform:scaleX(.2)}to{opacity:.9;transform:none}}
+/* ---- primary gold buttons with a sheen that sweeps on press / hover ---- */
+html body :is(.btn-block,.tm-go,.fm-go,.tlf-go,.tlf-go2,.fm-done,.tm-done,.modal-btn-confirm,.tl-btn.play){position:relative;overflow:hidden;color:#14110a;font-weight:700;letter-spacing:.02em;border:0;background:linear-gradient(135deg,var(--bx-gold1),var(--bx-gold2) 55%,var(--bx-gold3));box-shadow:0 12px 26px -12px rgba(244,196,92,.7),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s var(--bx-ease),box-shadow .25s,filter .2s}
+html body :is(.btn-block,.tm-go,.fm-go,.tlf-go,.tlf-go2,.fm-done,.tm-done,.modal-btn-confirm,.tl-btn.play)::after{content:'';position:absolute;top:0;bottom:0;left:0;width:32%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-160%) skewX(-18deg)}
+html body :is(.btn-block,.tm-go,.fm-go,.tlf-go,.tlf-go2,.fm-done,.tm-done,.modal-btn-confirm,.tl-btn.play):hover{transform:translateY(-2px);filter:none;box-shadow:0 16px 30px -12px rgba(244,196,92,.85),inset 0 1px 0 rgba(255,255,255,.55)}
+html body :is(.btn-block,.tm-go,.fm-go,.tlf-go,.tlf-go2,.fm-done,.tm-done,.modal-btn-confirm,.tl-btn.play):hover::after,html body :is(.btn-block,.tm-go,.fm-go,.tlf-go,.tlf-go2,.fm-done,.tm-done,.modal-btn-confirm,.tl-btn.play):active::after{animation:bxSheen .7s var(--bx-ease) both}
+html body :is(.btn-block,.tm-go,.fm-go,.tlf-go,.tlf-go2,.fm-done,.tm-done,.modal-btn-confirm,.tl-btn.play):active{transform:scale(.96)}
+html body :is(.btn-block,.tm-go,.fm-go,.tlf-go,.tlf-go2,.fm-done,.tm-done,.modal-btn-confirm):disabled{opacity:.5;transform:none;box-shadow:none}
+@keyframes bxSheen{from{transform:translateX(-160%) skewX(-18deg)}to{transform:translateX(520%) skewX(-18deg)}}
+/* ---- glass secondary buttons ---- */
+html body :is(.btn-secondary-block,.rs-btn,.icon-btn,.tl-btn:not(.play),.vp-btn,.tlf-btn,.fm-btn,.xs-copy,.xs-gear){border-radius:14px;border:1px solid rgba(244,196,92,.28);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:var(--bx-gold1);box-shadow:0 6px 14px -8px rgba(0,0,0,.8);transition:transform .18s var(--bx-ease),border-color .2s,background-color .2s,box-shadow .2s}
+html body :is(.btn-secondary-block,.rs-btn,.icon-btn,.tl-btn:not(.play),.vp-btn,.tlf-btn,.fm-btn,.xs-copy,.xs-gear):hover{border-color:rgba(244,196,92,.65);box-shadow:0 10px 22px -10px rgba(244,196,92,.45)}
+html body :is(.btn-secondary-block,.rs-btn,.icon-btn,.tl-btn:not(.play),.vp-btn,.tlf-btn,.fm-btn,.xs-copy,.xs-gear):active{transform:scale(.93)}
+/* ---- round close buttons: turn like the popup's ---- */
+html body :is(.pdmodal-close,.fm-x,.tm-x,.tlf-x,.dbx-x,.ui-x){border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(10,14,25,.78);transition:transform .25s var(--bx-ease),color .2s,border-color .2s}
+html body :is(.pdmodal-close,.fm-x,.tm-x,.tlf-x,.dbx-x,.ui-x):hover{transform:rotate(90deg);color:#f0d9a8;border-color:rgba(244,196,92,.55)}
+html body :is(.pdmodal-close,.fm-x,.tm-x,.tlf-x,.dbx-x,.ui-x):active{transform:rotate(90deg) scale(.88)}
+@media(hover:none){html body :is(.pdmodal-close,.fm-x,.tm-x,.tlf-x,.dbx-x,.ui-x):hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html body :is(.filter-chip,.speed-chip,.cam-mode-btn,.panel-tab,.btn-block,.tm-go,.fm-go,.vp-btn,.tl-btn)::after{animation:none!important}html body button{transition:none!important}}
+/* ---- segmented controls and preset pills inside the sheets (formula maker, timeline finder, export studio) ---- */
+html body :is(.fm-tabs,.fm-seg,.tlf-seg,.xs-seg){border-radius:999px;border:1px solid rgba(244,196,92,.2);background:rgba(10,14,25,.7)}
+html body :is(.fm-tabs,.fm-seg,.tlf-seg,.xs-seg) button,html body :is(.fm-pre,.tlf-pre) button{position:relative;overflow:hidden;border-radius:999px;transition:transform .18s var(--bx-ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+html body :is(.fm-tabs,.fm-seg,.tlf-seg,.xs-seg) button:active,html body :is(.fm-pre,.tlf-pre) button:active{transform:scale(.93)}
+html body :is(.fm-tabs,.fm-seg,.tlf-seg,.xs-seg) button:is(.on,.active,[aria-selected=true]),html body :is(.fm-pre,.tlf-pre) button:is(.on,.active){color:#fff;background:linear-gradient(135deg,rgba(201,148,50,.8),rgba(120,84,20,.65));border:1px solid var(--bx-gold2);box-shadow:0 8px 20px -8px rgba(244,196,92,.75)}
+html body :is(.fm-tabs,.fm-seg,.tlf-seg,.xs-seg) button:is(.on,.active,[aria-selected=true])::after{content:'';position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:bxLine .5s var(--bx-ease) both}
+html body .xs-big{position:relative;overflow:hidden;box-shadow:0 12px 26px -12px rgba(244,196,92,.7),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s var(--bx-ease),box-shadow .25s}
+html body .xs-big:active{transform:scale(.96)}
+html body .xs-act button{border-radius:14px;transition:transform .18s var(--bx-ease),border-color .2s}
+html body .xs-act button:active{transform:scale(.95)}
+html body .ui-all.ui-all{position:sticky;left:0;overflow:visible}
