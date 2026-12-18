@@ -115,6 +115,11 @@
       var results = d.getElementById('results');
       if (intake) intake.style.display = 'none';
       if (results) results.classList.add('show');
+      // Browser-side steps the original renderResults() did after drawing (now the server draws, so do them here)
+      var tabbar = d.getElementById('appTabbar');
+      if (tabbar) tabbar.classList.add('show');
+      d.body.classList.add('app-mode');
+      try { if (typeof w.switchAppTab === 'function') w.switchAppTab('panel-home'); } catch (_) {}
     } finally {
       if (overlay) overlay.classList.remove('show');
     }
@@ -190,7 +195,7 @@
           if (err) { err.textContent = 'Please enter birth date, birth time, and choose a place.'; err.classList.add('show'); }
           return;
         }
-        cast({ name: name, dob: dob, tob: tob, tz: Number.isFinite(tz) ? tz : 0, place: place, lat: lat, lon: lon }, false);
+        w.VAX_SCREEN_BRIDGE.cast({ name: name, dob: dob, tob: tob, tz: Number.isFinite(tz) ? tz : 0, place: place, lat: lat, lon: lon }, false);
       });
     }
     patchTabSwitcher();
